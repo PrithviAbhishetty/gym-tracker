@@ -2,7 +2,7 @@
 name = "gym-tracker-backend"
 version = "0.1.0"
 description = "Gym tracker API"
-requires-python = ">=3.12"
+requires-python = ">=3.14"
 dependencies = [
     "fastapi>=0.168.3",
     "sqlmodel>=0.0.51",

@@ -4,7 +4,7 @@ A personal gym tracker for logging workouts, reusing routines and charting progr
 
 ## Stack
 
-- **Backend:** Python 3.12, [FastAPI](https://fastapi.tiangolo.com/) and [SQLModel](https://sqlmodel.tiangolo.com/), managed with [uv](https://docs.astral.sh/uv/)
+- **Backend:** Python 3.14, [FastAPI](https://fastapi.tiangolo.com/) and [SQLModel](https://sqlmodel.tiangolo.com/), managed with [uv](https://docs.astral.sh/uv/)
 - **Database:** SQLite locally, Neon Postgres in production (set `DATABASE_URL`)
 - **Frontend:** React + TypeScript + Vite, made installable on a phone as a PWA (coming later)
 - **Charts:** Recharts (coming later)
@@ -21,7 +21,7 @@ cd backend
 uv run uvicorn app.main:app --reload
 ```
 
-uv installs Python 3.12 and the dependencies on first run. Interactive API docs are at http://localhost:8000/docs.
+uv installs Python 3.14 and the dependencies on first run. Interactive API docs are at http://localhost:8000/docs.
 
 Run the tests and linter:
 
