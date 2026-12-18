@@ -23,6 +23,13 @@ uv run uvicorn app.main:app --reload
 
 uv installs Python 3.14 and the dependencies on first run. Interactive API docs are at http://localhost:8000/docs.
 
+Fill the local database with ~12 weeks of dummy workouts (this wipes `gym.db` first, and refuses to run on anything but SQLite):
+
+```bash
+cd backend
+uv run python -m app.seed
+```
+
 Run the tests and linter:
 
 ```bash
@@ -47,6 +54,9 @@ The page calls the backend's `/health` endpoint and shows whether it is reachabl
 backend/
   app/main.py      FastAPI app, CORS and routes
   app/db.py        Database engine and session (reads DATABASE_URL)
+  app/models.py    Database tables
+  app/units.py     kg/lb conversion (weights are stored in kg)
+  app/seed.py      Dummy data for local development
   tests/           pytest tests
 frontend/
   src/App.tsx      Main React component
