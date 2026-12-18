@@ -6,7 +6,7 @@ Neon Postgres connection string and SQLModel/SQLAlchemy handles the rest.
 
 import os
 
-from sqlmodel import Session, create_engine
+from sqlmodel import Session, SQLModel, create_engine
 
 DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./gym.db")
 
@@ -15,6 +15,18 @@ DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./gym.db")
 connect_args = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
 
 engine = create_engine(DATABASE_URL, connect_args=connect_args)
+
+
+def create_db_and_tables() -> None:
+    """Create any missing tables.
+
+    create_all only adds tables that don't exist; it never alters existing
+    ones. Before deploying to Neon we'll switch to Alembic migrations so
+    schema changes can be applied without losing data.
+    """
+    import app.models  # noqa: F401  (registers the tables on SQLModel.metadata)
+
+    SQLModel.metadata.create_all(engine)
 
 
 def get_session():

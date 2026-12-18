@@ -1,7 +1,19 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-app = FastAPI(title="Gym Tracker API")
+from app.db import create_db_and_tables
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Runs once when the server starts, before it accepts requests.
+    create_db_and_tables()
+    yield
+
+
+app = FastAPI(title="Gym Tracker API", lifespan=lifespan)
 
 # Allow the Vite dev server to call this API from the browser.
 app.add_middleware(
