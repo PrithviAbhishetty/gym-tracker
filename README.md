@@ -16,6 +16,10 @@ A personal gym tracker for logging workouts, reusing routines and charting progr
 | --- | --- | --- |
 | ![Logging sets](docs/screenshots/workout.png) | ![Progress charts](docs/screenshots/progress.png) | ![Body weight and measurements](docs/screenshots/body.png) |
 
+There's a light theme too:
+
+<img src="docs/screenshots/workout-light.png" alt="Logging sets in light mode" width="300">
+
 These show the dummy data from the seed script.
 
 ## Running locally
@@ -73,6 +77,7 @@ backend/
 frontend/
   src/App.tsx      Page routes and navigation
   src/api.ts       Typed client for the backend
+  src/theme.ts     Light and dark mode
   src/draft.ts     The workout in progress, kept in localStorage
   src/pages/       One component per page
   src/components/  Shared pieces: set rows, steppers, rest timer, charts
