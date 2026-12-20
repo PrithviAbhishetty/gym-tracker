@@ -1,9 +1,306 @@
 :root {
+  --bg: #111315;
+  --card: #1c1f23;
+  --control: #2b3036;
+  --text: #f2f4f5;
+  --muted: #a3abb3;
+  --accent: #b8e04a;
+  --on-accent: #15180c;
+  --danger: #ff8a80;
+  --touch: 44px; /* smallest comfortable size for a thumb */
+  --nav-height: calc(56px + env(safe-area-inset-bottom));
+
+  color-scheme: dark;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  padding: 2rem;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 560px;
+  margin: 0 auto;
+  /* Extra room at the bottom for the nav bar and the rest timer. */
+  padding: 16px 12px calc(var(--nav-height) + 80px);
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 1.6rem;
+}
+
+h2 {
+  font-size: 1.1rem;
+}
+
+/* --- Controls --- */
+
+button,
+.button,
+input {
+  min-height: var(--touch);
+  border: 0;
+  border-radius: 10px;
+  color: inherit;
+  background: var(--control);
+  /* Below 16px, iPhones zoom in when you focus an input. */
+  font: inherit;
+  font-size: 1rem;
+}
+
+button,
+.button {
+  padding: 0 14px;
+  cursor: pointer;
+  /* No double-tap zoom, so fast taps on + all count. */
+  touch-action: manipulation;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+input {
+  width: 100%;
+  min-width: 0;
+  padding: 0 12px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.wide {
+  width: 100%;
+}
+
+.primary {
+  color: var(--on-accent);
+  background: var(--accent);
+  font-weight: 600;
+}
+
+.danger {
+  color: var(--danger);
+  background: transparent;
+}
+
+.quiet {
+  color: var(--muted);
+  background: transparent;
+}
+
+.error {
+  color: var(--danger);
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* --- Layout pieces --- */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--card);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.between {
+  justify-content: space-between;
+}
+
+.list,
+.plain {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list a {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 14px;
+  color: inherit;
+  background: var(--card);
+  text-decoration: none;
+}
+
+.picker-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 50vh;
+  overflow-y: auto;
+}
+
+.picker-list button {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.targets {
+  display: grid;
+  grid-template-columns: 1fr 170px;
+  align-items: center;
+  gap: 8px;
+}
+
+/* --- Logging sets --- */
+
+.stepper {
+  display: flex;
+  min-width: 0;
+  border-radius: 10px;
+  background: var(--control);
+}
+
+.stepper button {
+  flex: 0 0 34px;
+  padding: 0;
+  font-size: 1.3rem;
+}
+
+.stepper input {
+  padding: 0;
+  text-align: center;
+}
+
+.set-row {
+  display: grid;
+  /* The weight column is wider, to fit values like 159.84 lb. */
+  grid-template-columns: 24px 1.35fr 1fr 44px 24px;
+  align-items: center;
+  gap: 4px;
+}
+
+.set-head {
+  text-align: center;
+}
+
+.set-label,
+.remove {
+  padding: 0;
+  color: var(--muted);
+  background: transparent;
+}
+
+.set-label[aria-pressed='true'] {
+  color: var(--accent);
+}
+
+.tick {
+  padding: 0;
+  font-size: 1.2rem;
+}
+
+.saved .stepper {
+  opacity: 0.6;
+}
+
+.saved .tick {
+  opacity: 1;
+  color: var(--on-accent);
+  background: var(--accent);
+}
+
+/* --- Fixed to the bottom of the screen --- */
+
+nav {
+  position: fixed;
+  inset: auto 0 0;
+  display: flex;
+  height: var(--nav-height);
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 1px solid var(--control);
+  background: var(--card);
+}
+
+nav a {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+nav a.active {
+  color: var(--accent);
+}
+
+.rest-timer {
+  position: fixed;
+  right: 12px;
+  bottom: calc(var(--nav-height) + 12px);
+  left: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 536px;
+  margin: 0 auto;
+  padding: 8px 8px 8px 16px;
+  border-radius: 14px;
+  background: var(--control);
+  box-shadow: 0 4px 20px rgb(0 0 0 / 50%);
+}
+
+.rest-timer strong {
+  flex: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.rest-timer button {
+  background: var(--card);
+}
+
+.rest-timer.done {
+  color: var(--on-accent);
+  background: var(--accent);
+}
+
+.rest-timer.done button {
+  color: var(--text);
 }

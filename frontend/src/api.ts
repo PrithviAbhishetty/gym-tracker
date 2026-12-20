@@ -1,0 +1,113 @@
+// Typed client for the backend. These types mirror backend/app/schemas.py.
+import type { Unit } from './units'
+
+export type Settings = { preferred_unit: Unit }
+
+export type Exercise = {
+  id: number
+  name: string
+  kind: 'strength' | 'cardio'
+  muscle_group: string | null
+  equipment: string | null
+}
+
+export type Targets = {
+  target_sets: number | null
+  target_reps: number | null
+  target_weight_kg: number | null
+  target_distance_m: number | null
+  target_duration_s: number | null
+  rest_seconds: number | null
+}
+export type Routine = {
+  id: number
+  name: string
+  notes: string | null
+  exercises: (Targets & { exercise: Exercise })[]
+}
+export type RoutineInput = {
+  name: string
+  notes: string | null
+  exercises: (Targets & { exercise_id: number })[]
+}
+
+export type SetValues = {
+  weight_kg: number | null
+  reps: number | null
+  distance_m: number | null
+  duration_s: number | null
+}
+export type SetInput = SetValues & { is_warmup: boolean }
+export type LoggedSet = SetInput & { id: number; exercise_id: number; set_number: number }
+
+export type WorkoutSummary = {
+  id: number
+  started_at: string
+  ended_at: string | null
+  routine_name: string | null
+  set_count: number
+  volume_kg: number
+}
+export type Workout = WorkoutSummary & {
+  notes: string | null
+  exercises: { exercise: Exercise; sets: LoggedSet[] }[]
+}
+export type PlannedExercise = {
+  exercise: Exercise
+  rest_seconds: number | null
+  sets: SetValues[]
+}
+
+export class ApiError extends Error {
+  status: number
+  constructor(status: number, message: string) {
+    super(message)
+    this.status = status
+  }
+}
+
+async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
+  const response = await fetch(`/api${path}`, {
+    method,
+    headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  })
+  if (!response.ok) {
+    // Our own errors are { detail: "message" }. FastAPI's validation errors
+    // use a list there, and a dead backend sends no JSON at all.
+    const detail = (await response.json().catch(() => null))?.detail
+    const message = typeof detail === 'string' ? detail : detail?.[0]?.msg
+    throw new ApiError(response.status, message ?? `Request failed (${response.status})`)
+  }
+  return response.status === 204 ? (undefined as T) : response.json()
+}
+
+export const get = <T>(path: string) => request<T>('GET', path)
+
+export const updateSettings = (settings: Settings) =>
+  request<Settings>('PATCH', '/settings', settings)
+
+export const createExercise = (data: Pick<Exercise, 'name' | 'kind'>) =>
+  request<Exercise>('POST', '/exercises', data)
+
+export const createRoutine = (data: RoutineInput) => request<Routine>('POST', '/routines', data)
+export const replaceRoutine = (id: number, data: RoutineInput) =>
+  request<Routine>('PUT', `/routines/${id}`, data)
+export const deleteRoutine = (id: number) => request<void>('DELETE', `/routines/${id}`)
+
+export const startWorkout = (routineId: number | null) =>
+  request<{ workout: Workout; plan: PlannedExercise[] }>('POST', '/workouts', {
+    routine_id: routineId,
+  })
+export const finishWorkout = (id: number) =>
+  request<Workout>('PATCH', `/workouts/${id}`, { ended_at: new Date().toISOString() })
+export const deleteWorkout = (id: number) => request<void>('DELETE', `/workouts/${id}`)
+
+export const logSet = (workoutId: number, exerciseId: number, set: SetInput) =>
+  request<LoggedSet>('POST', `/workouts/${workoutId}/sets`, { exercise_id: exerciseId, ...set })
+export const updateSet = (id: number, set: SetInput) =>
+  request<LoggedSet>('PATCH', `/sets/${id}`, set)
+export const deleteSet = (id: number) => request<void>('DELETE', `/sets/${id}`)
+
+export const errorMessage = (error: unknown) =>
+  error instanceof Error ? error.message : 'Something went wrong'

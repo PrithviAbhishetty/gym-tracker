@@ -1,0 +1,84 @@
+import { useState } from 'react'
+import { useNavigate, useParams } from 'react-router'
+import { deleteWorkout, errorMessage, type LoggedSet, type Workout } from '../api'
+import { clearDraft, draftFromWorkout, loadDraft, saveDraft } from '../draft'
+import { useSettings } from '../settings'
+import { useFetch } from '../useFetch'
+import { formatDuration, formatVolume, formatWeight, tidy, type Unit } from '../units'
+
+function describe(set: LoggedSet, unit: Unit) {
+  if (set.reps !== null) return `${formatWeight(set.weight_kg, unit)} × ${set.reps}`
+  const parts = []
+  if (set.distance_m !== null) parts.push(`${tidy(set.distance_m / 1000)} km`)
+  if (set.duration_s !== null) parts.push(formatDuration(set.duration_s))
+  return parts.join(' in ')
+}
+
+export function WorkoutDetail() {
+  const { id } = useParams()
+  const navigate = useNavigate()
+  const { unit } = useSettings()
+  const { data: workout, error: loadError } = useFetch<Workout>(`/workouts/${id}`)
+  const [error, setError] = useState('')
+
+  if (loadError) return <p className="error">{loadError}</p>
+  if (!workout) return <p className="muted">Loading…</p>
+
+  function resume(w: Workout) {
+    // Keep this device's draft if it has one: it also holds unticked sets.
+    if (loadDraft()?.workoutId !== w.id) saveDraft(draftFromWorkout(w))
+    navigate('/workout')
+  }
+
+  async function remove(w: Workout) {
+    if (!confirm('Delete this workout?')) return
+    try {
+      await deleteWorkout(w.id)
+      if (loadDraft()?.workoutId === w.id) clearDraft()
+      navigate('/history', { replace: true })
+    } catch (e) {
+      setError(errorMessage(e))
+    }
+  }
+
+  const started = new Date(workout.started_at)
+  const minutes =
+    workout.ended_at &&
+    Math.round((new Date(workout.ended_at).getTime() - started.getTime()) / 60_000)
+  // Continuing this one would replace a different workout already in progress.
+  const otherInProgress = (loadDraft()?.workoutId ?? workout.id) !== workout.id
+
+  return (
+    <>
+      <h1>{workout.routine_name ?? 'Workout'}</h1>
+      <p className="muted">
+        {started.toLocaleString(undefined, { dateStyle: 'full', timeStyle: 'short' })}
+        <br />
+        {minutes === null ? 'In progress' : `${minutes} min`} · {workout.set_count} sets ·{' '}
+        {formatVolume(workout.volume_kg, unit)} total
+      </p>
+      {workout.notes && <p>{workout.notes}</p>}
+      {workout.exercises.map(({ exercise, sets }) => (
+        <section className="card" key={exercise.id}>
+          <h2>{exercise.name}</h2>
+          <ul className="plain">
+            {sets.map((set) => (
+              <li key={set.id}>
+                {describe(set, unit)} {set.is_warmup && <span className="muted">warm-up</span>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      {error && <p className="error">{error}</p>}
+      {!workout.ended_at && !otherInProgress && (
+        <button type="button" className="primary wide" onClick={() => resume(workout)}>
+          Continue workout
+        </button>
+      )}
+      <button type="button" className="danger wide" onClick={() => remove(workout)}>
+        Delete workout
+      </button>
+    </>
+  )
+}

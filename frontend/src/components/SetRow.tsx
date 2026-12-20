@@ -1,0 +1,55 @@
+import type { SetInput } from '../api'
+import type { DraftSet } from '../draft'
+import { CountField, DistanceField, MinutesField, WeightField } from './fields'
+
+type Props = {
+  label: string
+  set: DraftSet
+  cardio: boolean
+  busy: boolean
+  onChange: (changes: Partial<SetInput>) => void
+  onLog: () => void
+  onRemove: () => void
+}
+
+export function SetRow({ label, set, cardio, busy, onChange, onLog, onRemove }: Props) {
+  const saved = set.savedId !== null && !set.edited
+  const complete = cardio ? set.distance_m !== null || set.duration_s !== null : set.reps !== null
+
+  return (
+    <div className={saved ? 'set-row saved' : 'set-row'}>
+      <button
+        type="button"
+        className="set-label"
+        aria-label={`Set ${label}, warm-up`}
+        aria-pressed={set.is_warmup}
+        onClick={() => onChange({ is_warmup: !set.is_warmup })}
+      >
+        {label}
+      </button>
+      {cardio ? (
+        <>
+          <DistanceField value={set.distance_m} onChange={(distance_m) => onChange({ distance_m })} />
+          <MinutesField value={set.duration_s} onChange={(duration_s) => onChange({ duration_s })} />
+        </>
+      ) : (
+        <>
+          <WeightField value={set.weight_kg} onChange={(weight_kg) => onChange({ weight_kg })} />
+          <CountField label="reps" value={set.reps} onChange={(reps) => onChange({ reps })} />
+        </>
+      )}
+      <button
+        type="button"
+        className="tick"
+        aria-label={saved ? 'Logged' : set.edited ? 'Save changes' : 'Log set'}
+        disabled={busy || saved || !complete}
+        onClick={onLog}
+      >
+        ✓
+      </button>
+      <button type="button" className="remove" aria-label="Remove set" disabled={busy} onClick={onRemove}>
+        ×
+      </button>
+    </div>
+  )
+}
