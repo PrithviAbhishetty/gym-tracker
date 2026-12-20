@@ -1,6 +1,11 @@
+from datetime import date
+
 from sqlmodel import select
 
 from app.models import (
+    BodyMeasurement,
+    BodySite,
+    BodyWeight,
     Exercise,
     ExerciseKind,
     Routine,
@@ -50,3 +55,42 @@ def test_workout_sets_and_cascade_delete(session):
     session.delete(workout)
     session.commit()
     assert session.exec(select(WorkoutSet)).all() == []
+
+
+def test_body_weight_defaults_to_today(session):
+    session.add(BodyWeight(weight_kg=75.2))
+    session.commit()
+
+    entry = session.exec(select(BodyWeight)).one()
+    assert entry.measured_on == date.today()
+    assert entry.weight_kg == 75.2
+
+
+def test_measurements_can_be_charted_per_site(session):
+    session.add_all(
+        [
+            BodyMeasurement(
+                site=BodySite.CHEST,
+                circumference_cm=99,
+                measured_on=date(2026, 2, 1),
+            ),
+            BodyMeasurement(
+                site=BodySite.CHEST,
+                circumference_cm=98,
+                measured_on=date(2026, 1, 1),
+            ),
+            BodyMeasurement(
+                site=BodySite.LEFT_ARM,
+                circumference_cm=34,
+                measured_on=date(2026, 1, 1),
+            ),
+        ]
+    )
+    session.commit()
+
+    chest = session.exec(
+        select(BodyMeasurement)
+        .where(BodyMeasurement.site == BodySite.CHEST)
+        .order_by(BodyMeasurement.measured_on)
+    ).all()
+    assert [m.circumference_cm for m in chest] == [98, 99]

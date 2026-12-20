@@ -14,6 +14,9 @@ from sqlmodel import Session, SQLModel, func, select
 from app import models  # noqa: F401  (registers tables before drop/create)
 from app.db import DATABASE_URL, engine
 from app.models import (
+    BodyMeasurement,
+    BodySite,
+    BodyWeight,
     Exercise,
     ExerciseKind,
     Routine,
@@ -77,6 +80,21 @@ ROUTINES = {
 # Optional cardio finisher: (exercise, minutes, metres) per routine.
 CARDIO = {"Pull": ("Rowing", 10, 2200), "Legs": ("Treadmill Run", 20, 3200)}
 DAYS = {"Push": 0, "Pull": 2, "Legs": 4}  # Mon, Wed, Fri
+
+# Body tracking: weekly weigh-in, and circumferences every 4 weeks.
+START_WEIGHT_KG = 75.0
+WEIGHT_GAIN_PER_WEEK_KG = 0.2
+# site: (start cm, cm gained per week)
+BODY_SITES = {
+    BodySite.CHEST: (98.0, 0.15),
+    BodySite.WAIST: (82.0, 0.03),
+    BodySite.LEFT_ARM: (34.0, 0.07),
+    BodySite.RIGHT_ARM: (34.5, 0.07),
+    BodySite.LEFT_QUAD: (56.0, 0.13),
+    BodySite.RIGHT_QUAD: (56.5, 0.13),
+    BodySite.LEFT_CALF: (37.0, 0.04),
+    BodySite.RIGHT_CALF: (37.0, 0.04),
+}
 
 
 def round_to(value: float, step: float) -> float:
@@ -217,8 +235,27 @@ def seed() -> None:
             if not deload:
                 progress += 1
 
+        add_body_data(session, first_monday)
         session.commit()
         print_summary(session)
+
+
+def add_body_data(session: Session, first_monday: date) -> None:
+    rng = random.Random(7)  # own generator, so workout data is unaffected
+    for week in range(WEEKS):
+        day = first_monday + timedelta(weeks=week)
+        # Day-to-day noise (water, food) is bigger than the weekly trend.
+        weight = START_WEIGHT_KG + WEIGHT_GAIN_PER_WEEK_KG * week + rng.gauss(0, 0.4)
+        session.add(BodyWeight(measured_on=day, weight_kg=round(weight, 1)))
+
+        if week % 4 == 0 or week == WEEKS - 1:
+            for site, (start_cm, per_week) in BODY_SITES.items():
+                cm = start_cm + per_week * week + rng.gauss(0, 0.2)
+                session.add(
+                    BodyMeasurement(
+                        measured_on=day, site=site, circumference_cm=round(cm, 1)
+                    )
+                )
 
 
 def print_summary(session: Session) -> None:
@@ -229,6 +266,8 @@ def print_summary(session: Session) -> None:
         RoutineExercise,
         Workout,
         WorkoutSet,
+        BodyWeight,
+        BodyMeasurement,
     ):
         count = session.exec(select(func.count()).select_from(table)).one()
         print(f"{table.__tablename__:<16} {count}")

@@ -6,12 +6,17 @@
 
 `──<` reads "one to many": one Workout has many WorkoutSets.
 
+    BodyWeight, BodyMeasurement                   how your body changes
+
+These two have no foreign keys: progress charts line them up with workouts
+by date.
+
 All weights are stored in kg. One unit in the database keeps charts and
 maths (volume, PRs, trends) simple; lb is converted on the way in and out
 using app/units.py and the user's preferred unit in UserSettings.
 """
 
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from enum import StrEnum
 
 from sqlalchemy import Column, DateTime
@@ -33,6 +38,25 @@ def utc_datetime_field(**kwargs) -> datetime:
 class ExerciseKind(StrEnum):
     STRENGTH = "strength"  # sets of reps, usually with a weight
     CARDIO = "cardio"  # distance and/or duration
+
+
+class BodySite(StrEnum):
+    """Where a circumference is measured.
+
+    Limbs are split left/right so imbalances show up.
+    """
+
+    NECK = "neck"
+    SHOULDERS = "shoulders"
+    CHEST = "chest"
+    WAIST = "waist"
+    HIPS = "hips"
+    LEFT_ARM = "left_arm"
+    RIGHT_ARM = "right_arm"
+    LEFT_QUAD = "left_quad"
+    RIGHT_QUAD = "right_quad"
+    LEFT_CALF = "left_calf"
+    RIGHT_CALF = "right_calf"
 
 
 class UserSettings(SQLModel, table=True):
@@ -130,3 +154,27 @@ class WorkoutSet(SQLModel, table=True):
 
     workout: Workout = Relationship(back_populates="sets")
     exercise: Exercise = Relationship()
+
+
+class BodyWeight(SQLModel, table=True):
+    """One weigh-in."""
+
+    id: int | None = Field(default=None, primary_key=True)
+    # A plain date: the day matters for trends, the time of day doesn't.
+    measured_on: date = Field(default_factory=date.today, index=True)
+    weight_kg: float
+    notes: str | None = None
+
+
+class BodyMeasurement(SQLModel, table=True):
+    """One circumference, e.g. chest = 98.5 cm.
+
+    One row per site, rather than one wide row with a column per body part:
+    you can measure just your arms one day without leaving other columns empty.
+    """
+
+    id: int | None = Field(default=None, primary_key=True)
+    measured_on: date = Field(default_factory=date.today, index=True)
+    site: BodySite = Field(index=True)
+    circumference_cm: float
+    notes: str | None = None
