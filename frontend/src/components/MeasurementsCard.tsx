@@ -8,7 +8,8 @@ import {
 } from '../api'
 import { useAction } from '../useAction'
 import { useFetch } from '../useFetch'
-import { formatDay, tidy } from '../units'
+import { dayToTime, formatDay, tidy } from '../units'
+import { TrendChart } from './charts'
 import { Stepper } from './Stepper'
 
 const siteName = (site: BodySite) => {
@@ -21,6 +22,15 @@ export function MeasurementsCard({ day }: { day: string }) {
   // Only the sites filled in so far. Empty ones aren't saved.
   const [values, setValues] = useState<Partial<Record<BodySite, number | null>>>({})
   const { run, busy, error } = useAction()
+  const [chartSite, setChartSite] = useState<BodySite>('chest')
+  // Fetched separately, so a long history isn't cut off by the other sites.
+  const history = useFetch<Measurement[]>(
+    `/body/measurements?site=${chartSite}&limit=1000`,
+    { keepPrevious: true },
+  )
+  const points = (history.data ?? [])
+    .map((m) => ({ time: dayToTime(m.measured_on), value: m.circumference_cm }))
+    .reverse()
 
   const filled = BODY_SITES.flatMap((site) => {
     const cm = values[site]
@@ -32,12 +42,14 @@ export function MeasurementsCard({ day }: { day: string }) {
       await logMeasurements(filled)
       setValues({})
       reload()
+      history.reload()
     })
 
   const remove = (id: number) =>
     run(async () => {
       await deleteMeasurement(id)
       reload()
+      history.reload()
     })
 
   return (
@@ -72,6 +84,30 @@ export function MeasurementsCard({ day }: { day: string }) {
         Save measurements
       </button>
       {(error || loadError) && <p className="error">{error || loadError}</p>}
+      {entries && entries.length > 0 && (
+        <>
+          <label className="row">
+            <span>Trend</span>
+            <select value={chartSite} onChange={(e) => setChartSite(e.target.value as BodySite)}>
+              {BODY_SITES.map((site) => (
+                <option key={site} value={site}>
+                  {siteName(site)}
+                </option>
+              ))}
+            </select>
+          </label>
+          {points.length >= 2 ? (
+            <TrendChart
+              label={`${siteName(chartSite)} over time`}
+              points={points}
+              format={(v) => v.toFixed(1)}
+              unit="cm"
+            />
+          ) : (
+            <p className="muted">Measure this at least twice to see a trend.</p>
+          )}
+        </>
+      )}
       {entries && entries.length > 0 && (
         <details>
           <summary>Past measurements</summary>

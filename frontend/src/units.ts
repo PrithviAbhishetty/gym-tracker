@@ -27,6 +27,13 @@ export function formatDuration(seconds: number) {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 }
 
+/** An axis or tooltip date: "20 Dec" */
+export const formatShortDate = (time: number) =>
+  new Date(time).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })
+
+/** "2026-12-20" -> midnight that day, local time, as a number for chart axes */
+export const dayToTime = (day: string) => new Date(`${day}T00:00`).getTime()
+
 /** "2026-12-20" -> "20 Dec 2026", in the browser's own style */
 export function formatDay(day: string) {
   // Without a time, JavaScript reads the date as UTC, which can show up as the

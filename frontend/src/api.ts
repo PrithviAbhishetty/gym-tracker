@@ -82,6 +82,47 @@ export type Measurement = {
   circumference_cm: number
 }
 
+export type Range = '4w' | '12w' | 'all'
+
+export type ProgressPoint = {
+  workout_id: number
+  date: string
+  top_weight_kg: number | null
+  top_reps: number | null
+  e1rm_kg: number | null
+  volume_kg: number
+  is_pr: boolean
+  body_weight_kg: number | null
+  relative_strength: number | null
+  distance_m: number | null
+  duration_s: number | null
+  pace_s_per_km: number | null
+}
+export type ExerciseProgress = {
+  exercise: Exercise
+  points: ProgressPoint[]
+  summary: {
+    current_e1rm_kg: number
+    change_kg: number
+    change_percent: number
+    best_e1rm_kg: number
+  } | null
+}
+export type WeekTotal = {
+  week_start: string
+  workouts: number
+  sets: number
+  volume_kg: number
+}
+export type PersonalRecord = {
+  workout_id: number
+  date: string
+  exercise: Exercise
+  weight_kg: number
+  reps: number
+  e1rm_kg: number
+}
+
 export class ApiError extends Error {
   status: number
   constructor(status: number, message: string) {

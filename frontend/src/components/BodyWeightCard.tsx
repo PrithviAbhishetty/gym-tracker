@@ -1,19 +1,28 @@
 import { useState } from 'react'
 import { deleteBodyWeight, logBodyWeight, type BodyWeight } from '../api'
 import { useSettings } from '../settings'
+import { withRollingAverage } from '../rollingAverage'
 import { useAction } from '../useAction'
 import { useFetch } from '../useFetch'
-import { formatDay, formatWeight, fromKg, tidy, toKg } from '../units'
+import { dayToTime, formatDay, formatWeight, fromKg, tidy, toKg } from '../units'
+import { TrendChart } from './charts'
 import { Stepper } from './Stepper'
 
 export function BodyWeightCard({ day }: { day: string }) {
   const { unit } = useSettings()
-  const { data: entries, error: loadError, reload } = useFetch<BodyWeight[]>('/body/weights')
+  const { data: entries, error: loadError, reload } = useFetch<BodyWeight[]>('/body/weights?limit=365')
   const [kg, setKg] = useState<number | null>(null)
   const { run, busy, error } = useAction()
 
   const last = entries?.[0]
   const lastValue = last && fromKg(last.weight_kg, unit)
+
+  // The API sends newest first; charts run oldest to newest.
+  const points = withRollingAverage(
+    (entries ?? [])
+      .map((e) => ({ time: dayToTime(e.measured_on), value: fromKg(e.weight_kg, unit) }))
+      .reverse(),
+  )
 
   const save = (weight_kg: number) =>
     run(async () => {
@@ -48,6 +57,20 @@ export function BodyWeightCard({ day }: { day: string }) {
         Save weight
       </button>
       {(error || loadError) && <p className="error">{error || loadError}</p>}
+      {points.length >= 2 && (
+        <>
+          <TrendChart
+            label="Body weight over time"
+            points={points}
+            format={(v) => v.toFixed(1)}
+            unit={unit}
+          />
+          <p className="muted legend">
+            <span className="weigh-in-dot" /> Weigh-in <span className="line-key" /> 7-day average
+          </p>
+        </>
+      )}
+      {points.length === 1 && <p className="muted">Log one more weigh-in to see a trend.</p>}
       {entries && entries.length > 0 && (
         <details>
           <summary>

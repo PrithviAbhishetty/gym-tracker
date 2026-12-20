@@ -52,7 +52,8 @@ h2 {
 
 button,
 .button,
-input {
+input,
+select {
   min-height: var(--touch);
   border: 0;
   border-radius: 10px;
@@ -76,7 +77,8 @@ button:disabled {
   cursor: default;
 }
 
-input {
+input,
+select {
   width: 100%;
   min-width: 0;
   padding: 0 12px;
@@ -204,6 +206,111 @@ summary {
   overflow-y: auto;
 }
 
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* --- Charts --- */
+
+/* Old data, shown while the new data loads. */
+.stale {
+  opacity: 0.5;
+}
+
+.toggle {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--control);
+}
+
+.toggle button {
+  flex: 1;
+  padding: 0 4px;
+  color: var(--muted);
+  background: transparent;
+  font-size: 0.85rem;
+}
+
+.toggle button[aria-pressed='true'] {
+  color: var(--text);
+  background: var(--bg);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 0;
+}
+
+.tiles .card {
+  gap: 4px;
+}
+
+.tiles dd {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+}
+
+.tiles strong {
+  font-size: 1.15rem;
+}
+
+.chart-tip {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--control);
+  font-size: 0.85rem;
+}
+
+.pr-dot,
+.weigh-in-dot,
+.line-key {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.weigh-in-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--muted);
+}
+
+.line-key {
+  width: 16px;
+  height: 2px;
+  margin-left: 12px;
+  border-radius: 0;
+  background: #86ab28;
+  vertical-align: middle;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: 8px 4px;
+  border-top: 1px solid var(--control);
+  text-align: left;
+}
+
 /* --- Logging sets --- */
 
 .stepper {
@@ -280,7 +387,7 @@ nav a {
   align-items: center;
   justify-content: center;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 0.8rem;
   text-decoration: none;
 }
 

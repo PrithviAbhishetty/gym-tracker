@@ -4,8 +4,10 @@ import { errorMessage, get } from './api'
 /**
  * Loads data when a component appears, and again if the path changes.
  * Call reload() after saving something, to fetch the new version.
+ * With keepPrevious, the old data stays (with loading: true) until the new data
+ * arrives, so a chart can dim instead of disappearing.
  */
-export function useFetch<T>(path: string) {
+export function useFetch<T>(path: string, { keepPrevious = false } = {}) {
   const [result, setResult] = useState<{ path: string; data?: T; error?: string }>({ path })
   const [version, setVersion] = useState(0)
 
@@ -20,7 +22,7 @@ export function useFetch<T>(path: string) {
     }
   }, [path, version])
 
-  // Don't show the previous path's data while the new one loads.
-  const current = result.path === path ? result : { path }
-  return { ...current, reload: () => setVersion((v) => v + 1) }
+  const loading = result.path !== path
+  const current: typeof result = loading && !keepPrevious ? { path } : result
+  return { ...current, loading, reload: () => setVersion((v) => v + 1) }
 }
