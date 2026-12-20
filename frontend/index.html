@@ -4,6 +4,17 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <script>
+      // Runs before anything is drawn, so the page never flashes the wrong theme.
+      // src/theme.ts takes over once the app has loaded.
+      {
+        const saved = localStorage.getItem('gym-tracker:theme')
+        const systemDark = matchMedia('(prefers-color-scheme: dark)').matches
+        const theme = saved === 'light' || saved === 'dark' ? saved : systemDark ? 'dark' : 'light'
+        document.documentElement.dataset.theme = theme
+        document.documentElement.style.colorScheme = theme
+      }
+    </script>
     <title>Gym Tracker</title>
   </head>
   <body>

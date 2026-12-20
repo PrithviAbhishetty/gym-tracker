@@ -53,11 +53,15 @@ export function MinutesField({ value, onChange }: FieldProps) {
   )
 }
 
+/** Left empty, an exercise uses the default rest, shown in grey. */
 export function RestField({ value, onChange }: FieldProps) {
+  const { defaultRestSeconds } = useSettings()
   return (
     <Stepper
       label="rest (seconds)"
       step={15}
+      startFrom={defaultRestSeconds}
+      placeholder={String(defaultRestSeconds)}
       value={value}
       onChange={(v) => onChange(v === null ? null : Math.round(v))}
     />

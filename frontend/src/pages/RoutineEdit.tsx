@@ -28,7 +28,7 @@ const emptyTargets: Targets = {
 const newItem = (exercise: Exercise): Item =>
   exercise.kind === 'cardio'
     ? { ...emptyTargets, exercise, target_duration_s: 600 }
-    : { ...emptyTargets, exercise, target_sets: 3, target_reps: 8, rest_seconds: 90 }
+    : { ...emptyTargets, exercise, target_sets: 3, target_reps: 8 }
 
 export function NewRoutine() {
   return <RoutineForm />

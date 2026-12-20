@@ -4,16 +4,34 @@
   --control: #2b3036;
   --text: #f2f4f5;
   --muted: #a3abb3;
-  --accent: #b8e04a;
+  --accent: #b8e04a; /* fills, with --on-accent text on top */
   --on-accent: #15180c;
+  --accent-text: #b8e04a; /* text and outlines */
   --danger: #ff8a80;
+  --shadow: rgb(0 0 0 / 50%);
+  /* Charts. Checked for contrast against --card with a palette validator. */
+  --series: #86ab28;
+  --pr: #b8e04a;
   --touch: 44px; /* smallest comfortable size for a thumb */
   --nav-height: calc(56px + env(safe-area-inset-bottom));
 
-  color-scheme: dark;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: var(--text);
   background: var(--bg);
+}
+
+/* Only the colours change. theme.ts and index.html set data-theme. */
+:root[data-theme='light'] {
+  --bg: #f3f5f6;
+  --card: #ffffff;
+  --control: #e4e8eb;
+  --text: #15181b;
+  --muted: #5b646d;
+  --accent-text: #4d6a0c; /* the bright accent is unreadable on white */
+  --danger: #b3261e;
+  --shadow: rgb(0 0 0 / 20%);
+  --series: #6b8f1a;
+  --pr: #2f4500;
 }
 
 * {
@@ -25,6 +43,7 @@ body {
 }
 
 main {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -41,6 +60,7 @@ p {
 }
 
 h1 {
+  padding-right: 48px; /* room for the theme button */
   font-size: 1.6rem;
 }
 
@@ -84,8 +104,33 @@ select {
   padding: 0 12px;
 }
 
+::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.theme-button {
+  position: absolute;
+  top: 10px;
+  right: 8px;
+  width: var(--touch);
+  padding: 0;
+  color: var(--muted);
+  background: transparent;
+}
+
+.theme-button svg {
+  display: block;
+  margin: auto;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-text);
   outline-offset: 2px;
 }
 
@@ -279,7 +324,7 @@ summary {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--pr);
 }
 
 .weigh-in-dot {
@@ -293,7 +338,7 @@ summary {
   height: 2px;
   margin-left: 12px;
   border-radius: 0;
-  background: #86ab28;
+  background: var(--series);
   vertical-align: middle;
 }
 
@@ -351,7 +396,7 @@ td {
 }
 
 .set-label[aria-pressed='true'] {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .tick {
@@ -369,10 +414,28 @@ td {
   background: var(--accent);
 }
 
+/* Stays at the top while you scroll through exercises. */
+.workout-timer {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  background: var(--bg);
+}
+
+.workout-timer strong {
+  font-size: 1.3rem;
+  font-variant-numeric: tabular-nums;
+}
+
 /* --- Fixed to the bottom of the screen --- */
 
 nav {
   position: fixed;
+  z-index: 2;
   inset: auto 0 0;
   display: flex;
   height: var(--nav-height);
@@ -392,11 +455,12 @@ nav a {
 }
 
 nav a.active {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .rest-timer {
   position: fixed;
+  z-index: 2;
   right: 12px;
   bottom: calc(var(--nav-height) + 12px);
   left: 12px;
@@ -408,7 +472,7 @@ nav a.active {
   padding: 8px 8px 8px 16px;
   border-radius: 14px;
   background: var(--control);
-  box-shadow: 0 4px 20px rgb(0 0 0 / 50%);
+  box-shadow: 0 4px 20px var(--shadow);
 }
 
 .rest-timer strong {
@@ -417,6 +481,7 @@ nav a.active {
 }
 
 .rest-timer button {
+  padding: 0 12px;
   background: var(--card);
 }
 

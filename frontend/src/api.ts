@@ -1,7 +1,7 @@
 // Typed client for the backend. These types mirror backend/app/schemas.py.
 import type { Unit } from './units'
 
-export type Settings = { preferred_unit: Unit }
+export type Settings = { preferred_unit: Unit; default_rest_seconds: number }
 
 export type Exercise = {
   id: number
@@ -136,21 +136,24 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
     method,
     headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
     body: body === undefined ? undefined : JSON.stringify(body),
+  }).catch(() => {
+    // fetch only throws when there was no answer at all. Status 0 stands for that.
+    throw new ApiError(0, "Can't reach the server. Check your connection and try again.")
   })
   if (!response.ok) {
     // Our own errors are { detail: "message" }. FastAPI's validation errors
     // use a list there, and a dead backend sends no JSON at all.
     const detail = (await response.json().catch(() => null))?.detail
     const message = typeof detail === 'string' ? detail : detail?.[0]?.msg
-    throw new ApiError(response.status, message ?? `Request failed (${response.status})`)
+    throw new ApiError(response.status, message ?? `The server had a problem (${response.status}). Try again.`)
   }
   return response.status === 204 ? (undefined as T) : response.json()
 }
 
 export const get = <T>(path: string) => request<T>('GET', path)
 
-export const updateSettings = (settings: Settings) =>
-  request<Settings>('PATCH', '/settings', settings)
+export const updateSettings = (changes: Partial<Settings>) =>
+  request<Settings>('PATCH', '/settings', changes)
 
 export const createExercise = (data: Pick<Exercise, 'name' | 'kind'>) =>
   request<Exercise>('POST', '/exercises', data)

@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { BrowserRouter, NavLink, Route, Routes } from 'react-router'
 import { errorMessage, get, updateSettings, type Settings as SettingsData } from './api'
+import { ThemeButton } from './components/ThemeButton'
 import { ActiveWorkout } from './pages/ActiveWorkout'
 import { History } from './pages/History'
 import { Home } from './pages/Home'
@@ -9,7 +10,7 @@ import { Routines } from './pages/Routines'
 import { Settings } from './pages/Settings'
 import { WorkoutDetail } from './pages/WorkoutDetail'
 import { SettingsContext } from './settings'
-import type { Unit } from './units'
+import { useTheme } from './theme'
 
 // The chart library is bigger than the rest of the app put together, so the two
 // pages that use it are only downloaded when you open them.
@@ -18,27 +19,37 @@ const Progress = lazy(() => import('./pages/Progress').then((m) => ({ default: m
 
 function App() {
   // null until loaded, so weights never flash up in the wrong unit.
-  const [unit, setUnit] = useState<Unit | null>(null)
+  const [settings, setSettings] = useState<SettingsData | null>(null)
+  const { theme, choice, choose } = useTheme()
   const [error, setError] = useState('')
 
   useEffect(() => {
     get<SettingsData>('/settings')
-      .then((settings) => setUnit(settings.preferred_unit))
+      .then(setSettings)
       .catch((e) => setError(errorMessage(e)))
   }, [])
 
-  async function changeUnit(next: Unit) {
-    const saved = await updateSettings({ preferred_unit: next })
-    setUnit(saved.preferred_unit)
+  async function save(changes: Partial<SettingsData>) {
+    setSettings(await updateSettings(changes))
   }
 
-  if (error) return <main className="error">Can't reach the backend: {error}</main>
-  if (!unit) return <main className="muted">Loading…</main>
+  if (error) return <main className="error">{error}</main>
+  if (!settings) return <main className="muted">Loading…</main>
 
   return (
-    <SettingsContext value={{ unit, setUnit: changeUnit }}>
+    <SettingsContext
+      value={{
+        unit: settings.preferred_unit,
+        defaultRestSeconds: settings.default_rest_seconds,
+        save,
+        theme,
+        themeChoice: choice,
+        chooseTheme: choose,
+      }}
+    >
       <BrowserRouter>
         <main>
+          <ThemeButton />
           <Suspense fallback={<p className="muted">Loading…</p>}>
             <Routes>
               <Route path="/" element={<Home />} />

@@ -14,13 +14,12 @@ import {
 } from 'recharts'
 import { formatShortDate } from '../units'
 
-// Checked for contrast against the card colour with a palette validator. The
-// brighter accent (--accent) marks PRs, the one thing meant to stand out.
-const SERIES = '#86ab28'
-const HIGHLIGHT = '#b8e04a'
-const MUTED = '#a3abb3'
-const GRID = '#2b3036'
-const SURFACE = '#1c1f23'
+// From index.css, so charts change with the theme like everything else.
+const SERIES = 'var(--series)'
+const HIGHLIGHT = 'var(--pr)' // marks PRs, the one thing meant to stand out
+const MUTED = 'var(--muted)'
+const GRID = 'var(--control)'
+const SURFACE = 'var(--card)'
 
 const HEIGHT = 220
 const margin = { top: 12, right: 12, bottom: 0, left: 0 }
