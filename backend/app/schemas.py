@@ -172,3 +172,58 @@ class MeasurementCreate(SQLModel):
 
 class MeasurementRead(MeasurementCreate):
     id: int
+
+
+# --- Progress ---
+
+
+class TrainedExercise(ExerciseRead):
+    workout_count: int
+
+
+class ProgressPoint(SQLModel):
+    """One exercise in one workout. Fields that don't apply are None."""
+
+    workout_id: int
+    date: UtcDatetime
+    # Strength
+    top_weight_kg: float | None
+    top_reps: int | None
+    e1rm_kg: float | None
+    volume_kg: float
+    is_pr: bool
+    body_weight_kg: float | None
+    relative_strength: float | None  # e1RM / body weight
+    # Cardio
+    distance_m: float | None
+    duration_s: int | None
+    pace_s_per_km: float | None
+
+
+class ProgressSummary(SQLModel):
+    current_e1rm_kg: float
+    change_kg: float
+    change_percent: float
+    best_e1rm_kg: float  # all time, whatever the range
+
+
+class ExerciseProgress(SQLModel):
+    exercise: ExerciseRead
+    points: list[ProgressPoint]
+    summary: ProgressSummary | None
+
+
+class WeekTotal(SQLModel):
+    week_start: date
+    workouts: int
+    sets: int
+    volume_kg: float
+
+
+class PersonalRecord(SQLModel):
+    workout_id: int
+    date: UtcDatetime
+    exercise: ExerciseRead
+    weight_kg: float
+    reps: int
+    e1rm_kg: float

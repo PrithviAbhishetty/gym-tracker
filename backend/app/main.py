@@ -4,7 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.db import create_db_and_tables
-from app.routers import body, exercises, routines, sets, settings, workouts
+from app.routers import body, exercises, progress, routines, sets, settings, workouts
 
 
 @asynccontextmanager
@@ -25,7 +25,7 @@ app.add_middleware(
 )
 
 
-for module in (settings, exercises, routines, workouts, sets, body):
+for module in (settings, exercises, routines, workouts, sets, body, progress):
     app.include_router(module.router, prefix="/api")
 
 
