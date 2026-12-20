@@ -150,6 +150,19 @@ def test_log_edit_and_delete_sets(client, bench, run):
     ]
 
 
+def test_a_set_can_be_unticked_and_ticked_again(client, bench):
+    url = f"/api/workouts/{start(client)['workout']['id']}"
+    body = {"exercise_id": bench, "weight_kg": 60, "reps": 8}
+    logged = client.post(f"{url}/sets", json=body).json()
+    assert client.delete(f"/api/sets/{logged['id']}").status_code == 204
+    assert client.get(url).json()["set_count"] == 0
+    # A repeated delete says 404, which the app treats as already unticked.
+    assert client.delete(f"/api/sets/{logged['id']}").status_code == 404
+
+    client.post(f"{url}/sets", json=body)
+    assert client.get(url).json()["set_count"] == 1
+
+
 def test_set_rules_depend_on_exercise_kind(client, bench, run):
     url = f"/api/workouts/{start(client)['workout']['id']}/sets"
     strength = client.post(url, json={"exercise_id": bench, "weight_kg": 60})

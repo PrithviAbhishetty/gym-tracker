@@ -63,6 +63,8 @@ class UserSettings(SQLModel, table=True):
     # Single user for now, so this table holds one row.
     id: int | None = Field(default=None, primary_key=True)
     preferred_unit: WeightUnit = WeightUnit.KG
+    # Rest between sets, for exercises whose routine doesn't set its own.
+    default_rest_seconds: int = 120
 
 
 class Exercise(SQLModel, table=True):

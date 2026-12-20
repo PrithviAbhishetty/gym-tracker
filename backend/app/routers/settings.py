@@ -17,7 +17,8 @@ def read_settings(session: SessionDep):
 @router.patch("", response_model=Settings)
 def update_settings(changes: Settings, session: SessionDep):
     settings = session.exec(select(UserSettings)).first() or UserSettings()
-    settings.preferred_unit = changes.preferred_unit
+    # Only the fields that were sent, so changing one can't reset the other.
+    settings.sqlmodel_update(changes.model_dump(exclude_unset=True))
     session.add(settings)
     session.commit()
     session.refresh(settings)

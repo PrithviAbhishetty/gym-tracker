@@ -9,7 +9,7 @@ import sqlite3
 from typing import Annotated
 
 from fastapi import Depends
-from sqlalchemy import event
+from sqlalchemy import event, inspect, text
 from sqlalchemy.engine import Engine
 from sqlmodel import Session, SQLModel, create_engine
 
@@ -30,6 +30,25 @@ def enforce_foreign_keys(connection, _record) -> None:
         connection.execute("PRAGMA foreign_keys=ON")
 
 
+def add_missing_columns(engine: Engine) -> None:
+    """Add columns that are newer than an existing local database.
+
+    A stopgap for SQLite only, because create_all never changes a table that
+    already exists. Alembic migrations replace this before we deploy.
+    """
+    if engine.dialect.name != "sqlite":
+        return
+    columns = {c["name"] for c in inspect(engine).get_columns("usersettings")}
+    if "default_rest_seconds" not in columns:
+        with engine.begin() as connection:
+            connection.execute(
+                text(
+                    "ALTER TABLE usersettings "
+                    "ADD COLUMN default_rest_seconds INTEGER NOT NULL DEFAULT 120"
+                )
+            )
+
+
 def create_db_and_tables() -> None:
     """Create any missing tables.
 
@@ -40,6 +59,7 @@ def create_db_and_tables() -> None:
     import app.models  # noqa: F401  (registers the tables on SQLModel.metadata)
 
     SQLModel.metadata.create_all(engine)
+    add_missing_columns(engine)
 
 
 def get_session():

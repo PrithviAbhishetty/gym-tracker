@@ -31,7 +31,9 @@ Name = Annotated[
 
 
 class Settings(SQLModel):
-    preferred_unit: WeightUnit
+    preferred_unit: WeightUnit = WeightUnit.KG
+    # Used when a routine doesn't set its own rest. 0 means no rest timer.
+    default_rest_seconds: int = Field(default=120, ge=0, le=900)
 
 
 # --- Exercises ---
