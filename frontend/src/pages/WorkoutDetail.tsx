@@ -4,7 +4,7 @@ import { deleteWorkout, errorMessage, type LoggedSet, type Workout } from '../ap
 import { clearDraft, draftFromWorkout, loadDraft, saveDraft } from '../draft'
 import { useSettings } from '../settings'
 import { useFetch } from '../useFetch'
-import { formatDuration, formatVolume, formatWeight, tidy, type Unit } from '../units'
+import { formatDuration, formatVolume, formatWeight, formatWorkoutLength, plural, tidy, type Unit } from '../units'
 
 function describe(set: LoggedSet, unit: Unit) {
   if (set.reps !== null) return `${formatWeight(set.weight_kg, unit)} × ${set.reps}`
@@ -42,9 +42,6 @@ export function WorkoutDetail() {
   }
 
   const started = new Date(workout.started_at)
-  const minutes =
-    workout.ended_at &&
-    Math.round((new Date(workout.ended_at).getTime() - started.getTime()) / 60_000)
   // Continuing this one would replace a different workout already in progress.
   const otherInProgress = (loadDraft()?.workoutId ?? workout.id) !== workout.id
 
@@ -54,7 +51,7 @@ export function WorkoutDetail() {
       <p className="muted">
         {started.toLocaleString(undefined, { dateStyle: 'full', timeStyle: 'short' })}
         <br />
-        {minutes === null ? 'In progress' : `${minutes} min`} · {workout.set_count} sets ·{' '}
+        {workout.ended_at ? formatWorkoutLength(workout.started_at, workout.ended_at) : 'In progress'} · {plural(workout.set_count, 'set')} ·{' '}
         {formatVolume(workout.volume_kg, unit)} total
       </p>
       {workout.notes && <p>{workout.notes}</p>}

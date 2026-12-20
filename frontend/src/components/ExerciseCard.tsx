@@ -1,7 +1,8 @@
-import { useState } from 'react'
-import { deleteSet, errorMessage, logSet, updateSet, type SetInput } from '../api'
+import { useRef, useState } from 'react'
+import { ApiError, deleteSet, errorMessage, logSet, updateSet, type SetInput } from '../api'
 import { newSet, type DraftExercise, type DraftSet } from '../draft'
 import { useSettings } from '../settings'
+import { formatDuration } from '../units'
 import { SetRow } from './SetRow'
 
 type Props = {
@@ -9,14 +10,18 @@ type Props = {
   item: DraftExercise
   // Takes a function, so two quick changes can't overwrite each other.
   onSetsChange: (update: (sets: DraftSet[]) => DraftSet[]) => void
-  onLogged: () => void
+  restSeconds: number
+  onLogged: (setKey: string) => void
+  onUnlogged: (setKey: string) => void
   onRemove: () => void
 }
 
-export function ExerciseCard({ workoutId, item, onSetsChange, onLogged, onRemove }: Props) {
+export function ExerciseCard(props: Props) {
+  const { workoutId, item, onSetsChange, restSeconds, onLogged, onUnlogged, onRemove } = props
   const { unit } = useSettings()
   const [busyKey, setBusyKey] = useState<string | null>(null)
   const [error, setError] = useState('')
+  const lastTick = useRef({ key: '', time: 0 })
   const cardio = item.exercise.kind === 'cardio'
 
   const change = (key: string, changes: Partial<DraftSet>) =>
@@ -47,16 +52,35 @@ export function ExerciseCard({ workoutId, item, onSetsChange, onLogged, onRemove
       if (set.savedId === null) {
         const saved = await logSet(workoutId, item.exercise.id, values)
         change(set.key, { savedId: saved.id })
-        onLogged()
+        onLogged(set.key)
       } else {
         await updateSet(set.savedId, values)
         change(set.key, { edited: false })
       }
     })
 
+  async function deleteSaved(set: DraftSet) {
+    if (set.savedId === null) return
+    try {
+      await deleteSet(set.savedId)
+    } catch (e) {
+      // 404 means it's already gone, e.g. the reply to an earlier try got lost.
+      if (!(e instanceof ApiError && e.status === 404)) throw e
+    }
+    onUnlogged(set.key)
+  }
+
+  /** Deletes the saved set but keeps the row, ready to be ticked again. */
+  const unlog = (set: DraftSet) =>
+    withBusy(set.key, async () => {
+      // The tick only changes once the server agrees, so a failure leaves it on.
+      await deleteSaved(set)
+      change(set.key, { savedId: null, edited: false })
+    })
+
   const remove = (set: DraftSet) =>
     withBusy(set.key, async () => {
-      if (set.savedId !== null) await deleteSet(set.savedId)
+      await deleteSaved(set)
       onSetsChange((sets) => sets.filter((s) => s.key !== set.key))
     })
 
@@ -64,6 +88,21 @@ export function ExerciseCard({ workoutId, item, onSetsChange, onLogged, onRemove
     const last = item.sets.at(-1)
     const empty = { weight_kg: null, reps: null, distance_m: null, duration_s: null }
     onSetsChange((sets) => [...sets, newSet(last ?? empty)])
+  }
+
+  const restSource = item.restChanged
+    ? 'changed for this workout'
+    : item.restSeconds !== null
+      ? 'from your routine'
+      : 'your default'
+
+  /** Ticks or unticks, unless this is the second half of a double tap, which
+   * would undo the first. */
+  function tick(set: DraftSet, action: (set: DraftSet) => void) {
+    const { key, time } = lastTick.current
+    if (key === set.key && Date.now() - time < 500) return
+    lastTick.current = { key: set.key, time: Date.now() }
+    action(set)
   }
 
   // Warm-ups show "W"; the rest count 1, 2, 3...
@@ -81,6 +120,11 @@ export function ExerciseCard({ workoutId, item, onSetsChange, onLogged, onRemove
           </button>
         )}
       </div>
+      {restSeconds > 0 && (
+        <p className="muted">
+          Rest {formatDuration(restSeconds)} · {restSource}
+        </p>
+      )}
       <div className="set-row set-head muted" aria-hidden>
         <span>Set</span>
         <span>{cardio ? 'km' : unit}</span>
@@ -94,7 +138,8 @@ export function ExerciseCard({ workoutId, item, onSetsChange, onLogged, onRemove
           cardio={cardio}
           busy={busyKey !== null}
           onChange={(changes) => change(set.key, { ...changes, edited: set.savedId !== null })}
-          onLog={() => log(set)}
+          onLog={() => tick(set, log)}
+          onUnlog={() => tick(set, unlog)}
           onRemove={() => remove(set)}
         />
       ))}

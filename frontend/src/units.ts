@@ -21,10 +21,26 @@ export function formatVolume(kg: number, unit: Unit) {
   return `${Math.round(fromKg(kg, unit)).toLocaleString()} ${unit}`
 }
 
-/** 95 -> "1:35" */
+/** 1 -> "1 set", 2 -> "2 sets" */
+export const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`
+
+const twoDigits = (n: number) => String(n).padStart(2, '0')
+
+/** 95 -> "1:35", 3700 -> "1:01:40" */
 export function formatDuration(seconds: number) {
-  const s = Math.max(0, Math.round(seconds))
-  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
+  const s = Math.max(0, Math.floor(seconds))
+  const hours = Math.floor(s / 3600)
+  const minutes = Math.floor(s / 60) % 60
+  const rest = twoDigits(s % 60)
+  return hours > 0 ? `${hours}:${twoDigits(minutes)}:${rest}` : `${minutes}:${rest}`
+}
+
+/** How long a finished workout took: "52 min" or "1 h 5 min" */
+export function formatWorkoutLength(startedAt: string, endedAt: string) {
+  const ms = new Date(endedAt).getTime() - new Date(startedAt).getTime()
+  const total = Math.max(0, Math.round(ms / 60_000))
+  const hours = Math.floor(total / 60)
+  return hours > 0 ? `${hours} h ${total % 60} min` : `${total} min`
 }
 
 /** An axis or tooltip date: "20 Dec" */

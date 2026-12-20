@@ -9,19 +9,25 @@ export type DraftSet = SetInput & {
 }
 export type DraftExercise = {
   exercise: Exercise
-  restSeconds: number | null
+  restSeconds: number | null // null: use the default from Settings
+  restChanged?: boolean // adjusted during this workout
   sets: DraftSet[]
+}
+export type Rest = {
+  // A clock time, not a countdown, so it stays right while the phone sleeps.
+  endsAt: number
+  setKey: string // the set that started it, so unticking that set can stop it
+  exerciseId: number
 }
 export type Draft = {
   workoutId: number
   title: string
   exercises: DraftExercise[]
-  // A clock time, not a countdown, so it stays right while the phone sleeps.
-  restEndsAt: number | null
+  startedAt?: string // missing in drafts saved by older versions
+  rest?: Rest | null
 }
 
 const STORAGE_KEY = 'gym-tracker:workout'
-const DEFAULT_REST_SECONDS = 90
 
 export function loadDraft(): Draft | null {
   try {
@@ -50,7 +56,7 @@ export function newExercise(exercise: Exercise): DraftExercise {
   const cardio = exercise.kind === 'cardio'
   return {
     exercise,
-    restSeconds: cardio ? null : DEFAULT_REST_SECONDS,
+    restSeconds: null,
     sets: [
       newSet({
         weight_kg: null,
@@ -65,7 +71,7 @@ export function newExercise(exercise: Exercise): DraftExercise {
 export const draftFromPlan = (workout: Workout, plan: PlannedExercise[]): Draft => ({
   workoutId: workout.id,
   title: workout.routine_name ?? 'Workout',
-  restEndsAt: null,
+  startedAt: workout.started_at,
   exercises: plan.map((item) => ({
     exercise: item.exercise,
     restSeconds: item.rest_seconds,
@@ -77,10 +83,10 @@ export const draftFromPlan = (workout: Workout, plan: PlannedExercise[]): Draft 
 export const draftFromWorkout = (workout: Workout): Draft => ({
   workoutId: workout.id,
   title: workout.routine_name ?? 'Workout',
-  restEndsAt: null,
+  startedAt: workout.started_at,
   exercises: workout.exercises.map(({ exercise, sets }) => ({
     exercise,
-    restSeconds: exercise.kind === 'cardio' ? null : DEFAULT_REST_SECONDS,
+    restSeconds: null,
     sets: sets.map((set) => ({ ...newSet(set, set.is_warmup), savedId: set.id })),
   })),
 })

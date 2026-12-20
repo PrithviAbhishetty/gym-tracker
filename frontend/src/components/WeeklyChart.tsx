@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { Range, WeekTotal } from '../api'
 import { useSettings } from '../settings'
 import { useFetch } from '../useFetch'
-import { dayToTime, formatShortDate, formatVolume, fromKg } from '../units'
+import { dayToTime, formatShortDate, formatVolume, fromKg, plural } from '../units'
 import { DataTable, WeeklyBars } from './charts'
 import { Toggle } from './Toggle'
 
@@ -10,8 +10,6 @@ const measures = [
   ['volume', 'Volume'],
   ['workouts', 'Workouts'],
 ] as const
-
-const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`
 
 export function WeeklyChart({ range }: { range: Range }) {
   const { unit } = useSettings()

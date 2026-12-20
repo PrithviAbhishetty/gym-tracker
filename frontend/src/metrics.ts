@@ -46,7 +46,7 @@ const cardio: Metric[] = [
     unit: 'min per km',
     hint: 'lower is faster',
     read: (p) => p.pace_s_per_km,
-    format: formatDuration,
+    format: (seconds) => formatDuration(Math.round(seconds)),
   },
 ]
 

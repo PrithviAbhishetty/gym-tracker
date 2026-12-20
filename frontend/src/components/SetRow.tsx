@@ -9,10 +9,11 @@ type Props = {
   busy: boolean
   onChange: (changes: Partial<SetInput>) => void
   onLog: () => void
+  onUnlog: () => void
   onRemove: () => void
 }
 
-export function SetRow({ label, set, cardio, busy, onChange, onLog, onRemove }: Props) {
+export function SetRow({ label, set, cardio, busy, onChange, onLog, onUnlog, onRemove }: Props) {
   const saved = set.savedId !== null && !set.edited
   const complete = cardio ? set.distance_m !== null || set.duration_s !== null : set.reps !== null
 
@@ -41,9 +42,10 @@ export function SetRow({ label, set, cardio, busy, onChange, onLog, onRemove }: 
       <button
         type="button"
         className="tick"
-        aria-label={saved ? 'Logged' : set.edited ? 'Save changes' : 'Log set'}
-        disabled={busy || saved || !complete}
-        onClick={onLog}
+        aria-label={saved ? 'Untick set' : set.edited ? 'Save changes' : 'Log set'}
+        aria-pressed={saved}
+        disabled={busy || (!saved && !complete)}
+        onClick={saved ? onUnlog : onLog}
       >
         ✓
       </button>

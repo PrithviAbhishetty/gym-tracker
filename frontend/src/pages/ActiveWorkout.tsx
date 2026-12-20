@@ -1,10 +1,30 @@
 import { useEffect, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router'
-import { ApiError, deleteWorkout, errorMessage, finishWorkout, get, type Exercise } from '../api'
+import {
+  ApiError,
+  deleteWorkout,
+  errorMessage,
+  finishWorkout,
+  get,
+  type Exercise,
+  type Workout,
+} from '../api'
 import { ExerciseCard } from '../components/ExerciseCard'
 import { ExercisePicker } from '../components/ExercisePicker'
 import { RestTimer } from '../components/RestTimer'
-import { clearDraft, loadDraft, newExercise, saveDraft, type Draft, type DraftSet } from '../draft'
+import { WorkoutTimer } from '../components/WorkoutTimer'
+import {
+  clearDraft,
+  loadDraft,
+  newExercise,
+  saveDraft,
+  type Draft,
+  type DraftExercise,
+  type DraftSet,
+} from '../draft'
+import { useSettings } from '../settings'
+
+const REST_STEP_SECONDS = 15
 
 export function ActiveWorkout() {
   const [draft] = useState(loadDraft)
@@ -13,6 +33,7 @@ export function ActiveWorkout() {
 
 function Logger({ initial }: { initial: Draft }) {
   const navigate = useNavigate()
+  const { defaultRestSeconds } = useSettings()
   const [draft, setDraft] = useState(initial)
   const [picking, setPicking] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -20,17 +41,56 @@ function Logger({ initial }: { initial: Draft }) {
 
   useEffect(() => saveDraft(draft), [draft])
 
-  // The workout may have been deleted elsewhere, e.g. by reseeding the database.
   useEffect(() => {
-    get(`/workouts/${initial.workoutId}`).catch((e) => {
-      if (e instanceof ApiError && e.status === 404) {
-        clearDraft()
-        navigate('/', { replace: true })
-      }
-    })
+    get<Workout>(`/workouts/${initial.workoutId}`)
+      .then((workout) => setDraft((d) => ({ ...d, startedAt: workout.started_at })))
+      .catch((e) => {
+        // It may have been deleted elsewhere, e.g. by reseeding the database.
+        if (e instanceof ApiError && e.status === 404) {
+          clearDraft()
+          navigate('/', { replace: true })
+        }
+      })
   }, [initial.workoutId, navigate])
 
-  const setRestEndsAt = (restEndsAt: number | null) => setDraft((d) => ({ ...d, restEndsAt }))
+  function restSecondsFor(item: DraftExercise) {
+    if (item.restSeconds !== null) return item.restSeconds
+    return item.exercise.kind === 'cardio' ? 0 : defaultRestSeconds
+  }
+
+  function startRest(item: DraftExercise, setKey: string) {
+    const seconds = restSecondsFor(item)
+    const rest = { endsAt: Date.now() + seconds * 1000, setKey, exerciseId: item.exercise.id }
+    setDraft((d) => ({ ...d, rest: seconds > 0 ? rest : null }))
+  }
+
+  const stopRest = () => setDraft((d) => ({ ...d, rest: null }))
+
+  /** Unticking a set stops the rest it started, but not a later set's rest. */
+  const stopRestFrom = (setKey: string) =>
+    setDraft((d) => (d.rest?.setKey === setKey ? { ...d, rest: null } : d))
+
+  /** Changes this rest, and the exercise's next ones in this workout. */
+  function adjustRest(seconds: number) {
+    setDraft((d) => {
+      if (!d.rest) return d
+      const { rest } = d
+      const endsAt = rest.endsAt + seconds * 1000
+      return {
+        ...d,
+        rest: endsAt > Date.now() ? { ...rest, endsAt } : null,
+        exercises: d.exercises.map((item) =>
+          item.exercise.id === rest.exerciseId
+            ? {
+                ...item,
+                restSeconds: Math.max(REST_STEP_SECONDS, restSecondsFor(item) + seconds),
+                restChanged: true,
+              }
+            : item,
+        ),
+      }
+    })
+  }
 
   function changeSets(exerciseId: number, update: (sets: DraftSet[]) => DraftSet[]) {
     setDraft((d) => ({
@@ -81,16 +141,17 @@ function Logger({ initial }: { initial: Draft }) {
   return (
     <>
       <h1>{draft.title}</h1>
-      <p className="muted">Tick a set to log it. Tap its number to mark it as a warm-up.</p>
+      {draft.startedAt && <WorkoutTimer startedAt={draft.startedAt} />}
+      <p className="muted">Tick a set to log it, and again to undo. Tap its number to mark it as a warm-up.</p>
       {draft.exercises.map((item) => (
         <ExerciseCard
           key={item.exercise.id}
           workoutId={draft.workoutId}
           item={item}
           onSetsChange={(update) => changeSets(item.exercise.id, update)}
-          onLogged={() =>
-            setRestEndsAt(item.restSeconds ? Date.now() + item.restSeconds * 1000 : null)
-          }
+          restSeconds={restSecondsFor(item)}
+          onLogged={(setKey) => startRest(item, setKey)}
+          onUnlogged={stopRestFrom}
           onRemove={() =>
             setDraft((d) => ({
               ...d,
@@ -113,9 +174,14 @@ function Logger({ initial }: { initial: Draft }) {
       <button type="button" className="danger wide" disabled={busy} onClick={discard}>
         Discard workout
       </button>
-      {draft.restEndsAt !== null && (
-        // The key gives each rest a fresh timer.
-        <RestTimer key={draft.restEndsAt} endsAt={draft.restEndsAt} onChange={setRestEndsAt} />
+      {draft.rest && (
+        // The key gives each set's rest a fresh timer.
+        <RestTimer
+          key={draft.rest.setKey}
+          endsAt={draft.rest.endsAt}
+          onAdjust={adjustRest}
+          onClose={stopRest}
+        />
       )}
     </>
   )

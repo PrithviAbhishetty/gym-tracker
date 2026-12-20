@@ -1,18 +1,13 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { formatDuration } from '../units'
+import { useNow } from '../useNow'
 
-type Props = { endsAt: number; onChange: (endsAt: number | null) => void }
+type Props = { endsAt: number; onAdjust: (seconds: number) => void; onClose: () => void }
 
-export function RestTimer({ endsAt, onChange }: Props) {
-  const [now, setNow] = useState(() => Date.now())
+export function RestTimer({ endsAt, onAdjust, onClose }: Props) {
+  const now = useNow()
   const secondsLeft = Math.ceil((endsAt - now) / 1000)
   const done = secondsLeft <= 0
-
-  useEffect(() => {
-    if (done) return
-    const timer = setInterval(() => setNow(Date.now()), 250)
-    return () => clearInterval(timer)
-  }, [done, endsAt])
 
   useEffect(() => {
     // Android only: iPhones don't let web pages vibrate.
@@ -20,14 +15,19 @@ export function RestTimer({ endsAt, onChange }: Props) {
   }, [done])
 
   return (
-    <div className={done ? 'rest-timer done' : 'rest-timer'} role="timer">
+    <div className={done ? 'rest-timer done' : 'rest-timer'} role="timer" aria-label="Rest">
       <strong>{done ? 'Rest over' : `Rest ${formatDuration(secondsLeft)}`}</strong>
       {!done && (
-        <button type="button" onClick={() => onChange(endsAt + 15_000)}>
-          +15s
-        </button>
+        <>
+          <button type="button" onClick={() => onAdjust(-15)}>
+            −15s
+          </button>
+          <button type="button" onClick={() => onAdjust(15)}>
+            +15s
+          </button>
+        </>
       )}
-      <button type="button" onClick={() => onChange(null)}>
+      <button type="button" onClick={onClose}>
         {done ? 'Close' : 'Skip'}
       </button>
     </div>

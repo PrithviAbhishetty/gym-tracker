@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import type { WorkoutSummary } from '../api'
 import { useSettings } from '../settings'
 import { useFetch } from '../useFetch'
-import { formatVolume } from '../units'
+import { formatVolume, formatWorkoutLength, plural } from '../units'
 
 const formatDay = (iso: string) =>
   new Date(iso).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' })
@@ -21,7 +21,9 @@ export function WorkoutList({ limit }: { limit: number }) {
           <Link to={`/history/${w.id}`}>
             <strong>{w.routine_name ?? 'Workout'}</strong>
             <span className="muted">
-              {formatDay(w.started_at)} · {w.ended_at ? `${w.set_count} sets` : 'in progress'} ·{' '}
+              {formatDay(w.started_at)} ·{' '}
+              {w.ended_at ? formatWorkoutLength(w.started_at, w.ended_at) : 'in progress'} ·{' '}
+              {plural(w.set_count, 'set')} ·{' '}
               {formatVolume(w.volume_kg, unit)}
             </span>
           </Link>
