@@ -1,5 +1,4 @@
-import pytest
-from sqlmodel import Session, SQLModel, create_engine, select
+from sqlmodel import select
 
 from app.models import (
     Exercise,
@@ -9,15 +8,6 @@ from app.models import (
     Workout,
     WorkoutSet,
 )
-
-
-@pytest.fixture
-def session():
-    # A fresh in-memory database per test, so tests never touch gym.db.
-    engine = create_engine("sqlite://")
-    SQLModel.metadata.create_all(engine)
-    with Session(engine) as session:
-        yield session
 
 
 def test_routine_exercises_are_ordered_by_position(session):

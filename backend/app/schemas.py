@@ -1,0 +1,148 @@
+"""The shapes of API requests and responses.
+
+Kept separate from the tables in models.py so the API can differ from the
+database: clients can't set ids, and responses can nest or add computed fields.
+All weights here are in kg; the frontend converts for display.
+"""
+
+from datetime import UTC, datetime
+from typing import Annotated
+
+from pydantic import AfterValidator, StringConstraints
+from sqlmodel import Field, SQLModel
+
+from app.models import ExerciseKind
+from app.units import WeightUnit
+
+
+def as_utc(value: datetime) -> datetime:
+    # SQLite hands back datetimes without a timezone. Label them as UTC, or the
+    # browser would read them as local time.
+    return value.replace(tzinfo=UTC) if value.tzinfo is None else value.astimezone(UTC)
+
+
+UtcDatetime = Annotated[datetime, AfterValidator(as_utc)]
+Name = Annotated[
+    str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)
+]
+
+
+# --- Settings ---
+
+
+class Settings(SQLModel):
+    preferred_unit: WeightUnit
+
+
+# --- Exercises ---
+
+
+class ExerciseCreate(SQLModel):
+    name: Name
+    kind: ExerciseKind = ExerciseKind.STRENGTH
+    muscle_group: str | None = None
+    equipment: str | None = None
+
+
+class ExerciseRead(ExerciseCreate):
+    id: int
+
+
+# --- Routines ---
+
+
+class RoutineExerciseBase(SQLModel):
+    target_sets: int | None = Field(default=None, ge=1, le=20)
+    target_reps: int | None = Field(default=None, ge=1)
+    target_weight_kg: float | None = Field(default=None, ge=0)
+    target_distance_m: float | None = Field(default=None, gt=0)
+    target_duration_s: int | None = Field(default=None, gt=0)
+    rest_seconds: int | None = Field(default=None, ge=0)
+
+
+class RoutineExerciseWrite(RoutineExerciseBase):
+    exercise_id: int
+
+
+class RoutineExerciseRead(RoutineExerciseBase):
+    exercise: ExerciseRead
+
+
+class RoutineWrite(SQLModel):
+    name: Name
+    notes: str | None = None
+    # List order is the order in the routine, so clients never send positions.
+    exercises: list[RoutineExerciseWrite] = []
+
+
+class RoutineRead(SQLModel):
+    id: int
+    name: str
+    notes: str | None
+    exercises: list[RoutineExerciseRead]
+
+
+# --- Sets ---
+
+
+class SetValues(SQLModel):
+    weight_kg: float | None = Field(default=None, ge=0)
+    reps: int | None = Field(default=None, ge=1)
+    distance_m: float | None = Field(default=None, gt=0)
+    duration_s: int | None = Field(default=None, gt=0)
+
+
+class SetUpdate(SetValues):
+    is_warmup: bool = False
+    rest_seconds: int | None = Field(default=None, ge=0)
+
+
+class SetCreate(SetUpdate):
+    exercise_id: int
+
+
+class SetRead(SetCreate):
+    id: int
+    set_number: int
+
+
+# --- Workouts ---
+
+
+class WorkoutStart(SQLModel):
+    routine_id: int | None = None
+
+
+class WorkoutUpdate(SQLModel):
+    notes: str | None = None
+    ended_at: UtcDatetime | None = None
+
+
+class WorkoutSummary(SQLModel):
+    id: int
+    started_at: UtcDatetime
+    ended_at: UtcDatetime | None
+    routine_name: str | None
+    set_count: int
+    volume_kg: float
+
+
+class ExerciseSets(SQLModel):
+    exercise: ExerciseRead
+    sets: list[SetRead]
+
+
+class WorkoutDetail(WorkoutSummary):
+    notes: str | None
+    exercises: list[ExerciseSets]
+
+
+class PlannedExercise(SQLModel):
+    exercise: ExerciseRead
+    rest_seconds: int | None
+    sets: list[SetValues]
+
+
+class StartedWorkout(SQLModel):
+    workout: WorkoutDetail
+    plan: list[PlannedExercise]
