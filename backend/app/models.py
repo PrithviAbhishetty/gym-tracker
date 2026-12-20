@@ -59,7 +59,11 @@ class Routine(SQLModel, table=True):
     # Not a column: `routine.exercises` loads the linked rows, in order.
     exercises: list[RoutineExercise] = Relationship(
         back_populates="routine",
-        sa_relationship_kwargs={"order_by": "RoutineExercise.position"},
+        sa_relationship_kwargs={
+            "order_by": "RoutineExercise.position",
+            # Rows removed from this list are deleted, not left without a routine.
+            "cascade": "all, delete-orphan",
+        },
     )
 
 
