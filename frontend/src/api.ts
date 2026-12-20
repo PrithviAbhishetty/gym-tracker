@@ -58,6 +58,30 @@ export type PlannedExercise = {
   sets: SetValues[]
 }
 
+export const BODY_SITES = [
+  'neck',
+  'shoulders',
+  'chest',
+  'waist',
+  'hips',
+  'left_arm',
+  'right_arm',
+  'left_quad',
+  'right_quad',
+  'left_calf',
+  'right_calf',
+] as const
+export type BodySite = (typeof BODY_SITES)[number]
+
+// Dates here are plain days, "2026-12-20", with no time or timezone.
+export type BodyWeight = { id: number; measured_on: string; weight_kg: number }
+export type Measurement = {
+  id: number
+  measured_on: string
+  site: BodySite
+  circumference_cm: number
+}
+
 export class ApiError extends Error {
   status: number
   constructor(status: number, message: string) {
@@ -108,6 +132,13 @@ export const logSet = (workoutId: number, exerciseId: number, set: SetInput) =>
 export const updateSet = (id: number, set: SetInput) =>
   request<LoggedSet>('PATCH', `/sets/${id}`, set)
 export const deleteSet = (id: number) => request<void>('DELETE', `/sets/${id}`)
+
+export const logBodyWeight = (data: Omit<BodyWeight, 'id'>) =>
+  request<BodyWeight>('POST', '/body/weights', data)
+export const deleteBodyWeight = (id: number) => request<void>('DELETE', `/body/weights/${id}`)
+export const logMeasurements = (data: Omit<Measurement, 'id'>[]) =>
+  request<Measurement[]>('POST', '/body/measurements', data)
+export const deleteMeasurement = (id: number) => request<void>('DELETE', `/body/measurements/${id}`)
 
 export const errorMessage = (error: unknown) =>
   error instanceof Error ? error.message : 'Something went wrong'

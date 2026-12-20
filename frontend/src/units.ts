@@ -26,3 +26,10 @@ export function formatDuration(seconds: number) {
   const s = Math.max(0, Math.round(seconds))
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 }
+
+/** "2026-12-20" -> "20 Dec 2026", in the browser's own style */
+export function formatDay(day: string) {
+  // Without a time, JavaScript reads the date as UTC, which can show up as the
+  // day before. Adding one makes it local.
+  return new Date(`${day}T00:00`).toLocaleDateString(undefined, { dateStyle: 'medium' })
+}

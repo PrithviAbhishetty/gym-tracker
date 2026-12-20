@@ -5,13 +5,13 @@ database: clients can't set ids, and responses can nest or add computed fields.
 All weights here are in kg; the frontend converts for display.
 """
 
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from typing import Annotated
 
 from pydantic import AfterValidator, StringConstraints
 from sqlmodel import Field, SQLModel
 
-from app.models import ExerciseKind
+from app.models import BodySite, ExerciseKind
 from app.units import WeightUnit
 
 
@@ -146,3 +146,29 @@ class PlannedExercise(SQLModel):
 class StartedWorkout(SQLModel):
     workout: WorkoutDetail
     plan: list[PlannedExercise]
+
+
+# --- Body tracking ---
+
+
+class BodyWeightCreate(SQLModel):
+    # Required, with no "today" default: only the browser knows what day it is
+    # where you are. The server may be in another timezone.
+    measured_on: date
+    weight_kg: float = Field(gt=0)
+    notes: str | None = None
+
+
+class BodyWeightRead(BodyWeightCreate):
+    id: int
+
+
+class MeasurementCreate(SQLModel):
+    measured_on: date
+    site: BodySite
+    circumference_cm: float = Field(gt=0)
+    notes: str | None = None
+
+
+class MeasurementRead(MeasurementCreate):
+    id: int

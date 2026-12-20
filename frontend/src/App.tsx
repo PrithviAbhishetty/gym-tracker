@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { BrowserRouter, NavLink, Route, Routes } from 'react-router'
 import { errorMessage, get, updateSettings, type Settings as SettingsData } from './api'
 import { ActiveWorkout } from './pages/ActiveWorkout'
+import { Body } from './pages/Body'
 import { History } from './pages/History'
 import { Home } from './pages/Home'
 import { EditRoutine, NewRoutine } from './pages/RoutineEdit'
@@ -42,6 +43,7 @@ function App() {
             <Route path="/routines/:id" element={<EditRoutine />} />
             <Route path="/history" element={<History />} />
             <Route path="/history/:id" element={<WorkoutDetail />} />
+            <Route path="/body" element={<Body />} />
             <Route path="/settings" element={<Settings />} />
             <Route path="*" element={<p>Page not found.</p>} />
           </Routes>
@@ -50,6 +52,7 @@ function App() {
           <NavLink to="/">Home</NavLink>
           <NavLink to="/routines">Routines</NavLink>
           <NavLink to="/history">History</NavLink>
+          <NavLink to="/body">Body</NavLink>
           <NavLink to="/settings">Settings</NavLink>
         </nav>
       </BrowserRouter>

@@ -187,6 +187,23 @@ input {
   gap: 8px;
 }
 
+/* Lets the label and stepper sit directly in the .targets grid. */
+.target {
+  display: contents;
+}
+
+summary {
+  min-height: var(--touch);
+  align-content: center;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.entries {
+  max-height: 50vh;
+  overflow-y: auto;
+}
+
 /* --- Logging sets --- */
 
 .stepper {
