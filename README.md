@@ -7,8 +7,16 @@ A personal gym tracker for logging workouts, reusing routines and charting progr
 - **Backend:** Python 3.14, [FastAPI](https://fastapi.tiangolo.com/) and [SQLModel](https://sqlmodel.tiangolo.com/), managed with [uv](https://docs.astral.sh/uv/)
 - **Database:** SQLite locally, Neon Postgres in production (set `DATABASE_URL`)
 - **Frontend:** React + TypeScript + Vite, made installable on a phone as a PWA (coming later)
-- **Charts:** Recharts (coming later)
+- **Charts:** Recharts
 - **Hosting:** Vercel (frontend) and Render (backend), all on free tiers
+
+## Screenshots
+
+| Log a workout | Track progress | Track your body |
+| --- | --- | --- |
+| ![Logging sets](docs/screenshots/workout.png) | ![Progress charts](docs/screenshots/progress.png) | ![Body weight and measurements](docs/screenshots/body.png) |
+
+These show the dummy data from the seed script.
 
 ## Running locally
 
@@ -56,6 +64,7 @@ backend/
   app/routers/     API endpoints, one file per resource
   app/schemas.py   Shapes of API requests and responses
   app/planning.py  Prefills a workout from last time
+  app/progress.py  The maths behind the charts: estimated 1RM, PRs, weekly totals
   app/db.py        Database engine and session (reads DATABASE_URL)
   app/models.py    Database tables
   app/units.py     kg/lb conversion (weights are stored in kg)
@@ -66,5 +75,5 @@ frontend/
   src/api.ts       Typed client for the backend
   src/draft.ts     The workout in progress, kept in localStorage
   src/pages/       One component per page
-  src/components/  Shared pieces: set rows, steppers, rest timer
+  src/components/  Shared pieces: set rows, steppers, rest timer, charts
 ```
