@@ -46,18 +46,25 @@ npm install
 npm run dev
 ```
 
-The page calls the backend's `/health` endpoint and shows whether it is reachable.
+Vite forwards `/api` requests to the backend on port 8000. Set `API_TARGET` to use a different address.
 
 ## Project layout
 
 ```
 backend/
-  app/main.py      FastAPI app, CORS and routes
+  app/main.py      FastAPI app, CORS and /health
+  app/routers/     API endpoints, one file per resource
+  app/schemas.py   Shapes of API requests and responses
+  app/planning.py  Prefills a workout from last time
   app/db.py        Database engine and session (reads DATABASE_URL)
   app/models.py    Database tables
   app/units.py     kg/lb conversion (weights are stored in kg)
   app/seed.py      Dummy data for local development
   tests/           pytest tests
 frontend/
-  src/App.tsx      Main React component
+  src/App.tsx      Page routes and navigation
+  src/api.ts       Typed client for the backend
+  src/draft.ts     The workout in progress, kept in localStorage
+  src/pages/       One component per page
+  src/components/  Shared pieces: set rows, steppers, rest timer
 ```
