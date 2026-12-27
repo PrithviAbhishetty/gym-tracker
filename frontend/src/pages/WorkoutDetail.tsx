@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate, useParams } from 'react-router'
+import { useNavigate } from 'react-router'
 import { deleteWorkout, errorMessage, type LoggedSet, type Workout } from '../api'
 import { EditTimes } from '../components/EditTimes'
 import { clearDraft, draftFromWorkout, loadDraft, saveDraft } from '../draft'
@@ -24,8 +24,9 @@ function describe(set: LoggedSet, unit: Unit) {
   return parts.join(' in ')
 }
 
-export function WorkoutDetail() {
-  const { id } = useParams()
+type Props = { id: string; onChanged?: () => void } // onChanged: after an edit or delete
+
+export function WorkoutDetail({ id, onChanged }: Props) {
   const navigate = useNavigate()
   const { unit } = useSettings()
   const { data: workout, error: loadError, reload } = useFetch<Workout>(`/workouts/${id}`)
@@ -46,6 +47,7 @@ export function WorkoutDetail() {
     try {
       await deleteWorkout(w.id)
       if (loadDraft()?.workoutId === w.id) clearDraft()
+      onChanged?.()
       navigate('/history', { replace: true })
     } catch (e) {
       setError(errorMessage(e))
@@ -71,7 +73,10 @@ export function WorkoutDetail() {
           workout={workout}
           onDone={(saved) => {
             setEditing(false)
-            if (saved) reload()
+            if (saved) {
+              reload()
+              onChanged?.()
+            }
           }}
         />
       ) : (
