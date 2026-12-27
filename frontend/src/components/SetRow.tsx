@@ -18,7 +18,15 @@ export function SetRow({ label, set, cardio, busy, onChange, onLog, onUnlog, onR
   const complete = cardio ? set.distance_m !== null || set.duration_s !== null : set.reps !== null
 
   return (
-    <div className={saved ? 'set-row saved' : 'set-row'}>
+    <div
+      className={saved ? 'set-row saved' : 'set-row'}
+      // Enter in the weight or reps box ticks the set, for logging from a keyboard.
+      onKeyDown={(e) => {
+        if (e.key !== 'Enter' || !(e.target instanceof HTMLInputElement)) return
+        e.preventDefault()
+        if (!saved && complete && !busy) onLog()
+      }}
+    >
       <button
         type="button"
         className="set-label"

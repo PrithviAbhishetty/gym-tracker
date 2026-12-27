@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router'
 import {
   ApiError,
@@ -24,7 +24,7 @@ import {
 } from '../draft'
 import { lateFinish, minutesSince } from '../forgotten'
 import { useSettings } from '../settings'
-import { formatTime } from '../units'
+import { formatTime, formatVolume, plural } from '../units'
 
 const REST_STEP_SECONDS = 15
 
@@ -35,13 +35,19 @@ export function ActiveWorkout() {
 
 function Logger({ initial }: { initial: Draft }) {
   const navigate = useNavigate()
-  const { defaultRestSeconds } = useSettings()
+  const { defaultRestSeconds, unit } = useSettings()
   const [draft, setDraft] = useState(initial)
   const [picking, setPicking] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   // Set when finishing long after the last set: offers to use that time instead.
   const [lastSetAt, setLastSetAt] = useState<string | null>(null)
+  const askRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    // On a phone the question appears at the bottom, maybe below the screen.
+    if (lastSetAt) askRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+  }, [lastSetAt])
 
   useEffect(() => saveDraft(draft), [draft])
 
@@ -130,6 +136,9 @@ function Logger({ initial }: { initial: Draft }) {
   const sets = draft.exercises.flatMap((item) => item.sets)
   const logged = sets.filter((s) => s.savedId !== null).length
   const unsaved = sets.filter((s) => s.savedId === null || s.edited).length
+  const volumeKg = sets
+    .filter((s) => s.savedId !== null && !s.is_warmup)
+    .reduce((total, s) => total + (s.weight_kg ?? 0) * (s.reps ?? 0), 0)
 
   async function finish() {
     const warning = `${unsaved} set(s) aren't ticked and won't be saved. Finish anyway?`
@@ -142,7 +151,10 @@ function Logger({ initial }: { initial: Draft }) {
       setError(errorMessage(e))
       return
     }
-    if (late) setLastSetAt(late)
+    if (late) {
+      stopRest() // you're done resting, and the bar would hide the question
+      setLastSetAt(late)
+    }
     else finishAt()
   }
 
@@ -157,66 +169,84 @@ function Logger({ initial }: { initial: Draft }) {
   return (
     <>
       <h1>{draft.title}</h1>
-      {draft.startedAt && <WorkoutTimer startedAt={draft.startedAt} />}
-      <p className="muted">Tick a set to log it, and again to undo. Tap its number to mark it as a warm-up.</p>
-      {draft.exercises.map((item) => (
-        <ExerciseCard
-          key={item.exercise.id}
-          workoutId={draft.workoutId}
-          item={item}
-          onSetsChange={(update) => changeSets(item.exercise.id, update)}
-          restSeconds={restSecondsFor(item)}
-          onLogged={(setKey) => startRest(item, setKey)}
-          onUnlogged={stopRestFrom}
-          onRemove={() =>
-            setDraft((d) => ({
-              ...d,
-              exercises: d.exercises.filter((e) => e.exercise.id !== item.exercise.id),
-            }))
-          }
-        />
-      ))}
-      {picking ? (
-        <ExercisePicker onPick={addExercise} onClose={() => setPicking(false)} />
-      ) : (
-        <button type="button" className="wide" onClick={() => setPicking(true)}>
-          + Add exercise
-        </button>
-      )}
-      {error && <p className="error">{error}</p>}
-      {lastSetAt ? (
-        <section className="card notice" aria-label="Finish time">
-          <p>
-            Your last set was at {formatTime(lastSetAt)}, {minutesSince(lastSetAt)} minutes ago. When
-            did you finish?
+      {/* On a phone these boxes vanish (display: contents) and everything is one
+          column. On a laptop the side panel sits on the right and stays in view. */}
+      <div className="workout-layout">
+        <aside className="workout-side" aria-label="This workout">
+          {draft.startedAt && <WorkoutTimer startedAt={draft.startedAt} />}
+          <p className="muted">
+            Tick a set to log it, and again to undo. Tap its number to mark it as a warm-up.
+            <span className="laptop-only">Or press Enter in a set's boxes to tick it.</span>
           </p>
-          <button type="button" className="primary wide" disabled={busy} onClick={() => finishAt(lastSetAt)}>
-            At {formatTime(lastSetAt)}, the last set
-          </button>
-          <button type="button" className="wide" disabled={busy} onClick={() => finishAt()}>
-            Now
-          </button>
-          <button type="button" className="quiet wide" disabled={busy} onClick={() => setLastSetAt(null)}>
-            Cancel
-          </button>
-        </section>
-      ) : (
-        <button type="button" className="primary wide" disabled={busy || logged === 0} onClick={finish}>
-          Finish workout
-        </button>
-      )}
-      <button type="button" className="danger wide" disabled={busy} onClick={discard}>
-        Discard workout
-      </button>
-      {draft.rest && (
-        // The key gives each set's rest a fresh timer.
-        <RestTimer
-          key={draft.rest.setKey}
-          endsAt={draft.rest.endsAt}
-          onAdjust={adjustRest}
-          onClose={stopRest}
-        />
-      )}
+          <p className="laptop-only">
+            {plural(logged, 'set')} logged · {formatVolume(volumeKg, unit)}
+          </p>
+          {draft.rest && (
+            // The key gives each set's rest a fresh timer.
+            <RestTimer
+              key={draft.rest.setKey}
+              endsAt={draft.rest.endsAt}
+              onAdjust={adjustRest}
+              onClose={stopRest}
+            />
+          )}
+          <div className="workout-end">
+            {error && <p className="error">{error}</p>}
+            {lastSetAt ? (
+              <section ref={askRef} className="card notice" aria-label="Finish time">
+                <p>
+                  Your last set was at {formatTime(lastSetAt)}, {minutesSince(lastSetAt)} minutes ago. When
+                  did you finish?
+                </p>
+                <button type="button" className="primary wide" disabled={busy} onClick={() => finishAt(lastSetAt)}>
+                  At {formatTime(lastSetAt)}, the last set
+                </button>
+                <button type="button" className="wide" disabled={busy} onClick={() => finishAt()}>
+                  Now
+                </button>
+                <button type="button" className="quiet wide" disabled={busy} onClick={() => setLastSetAt(null)}>
+                  Cancel
+                </button>
+              </section>
+            ) : (
+              <button type="button" className="primary wide" disabled={busy || logged === 0} onClick={finish}>
+                Finish workout
+              </button>
+            )}
+            <button type="button" className="danger wide" disabled={busy} onClick={discard}>
+              Discard workout
+            </button>
+          </div>
+        </aside>
+        <div className="workout-main">
+          {draft.exercises.map((item) => (
+            <ExerciseCard
+              key={item.exercise.id}
+              workoutId={draft.workoutId}
+              item={item}
+              onSetsChange={(update) => changeSets(item.exercise.id, update)}
+              restSeconds={restSecondsFor(item)}
+              onLogged={(setKey) => startRest(item, setKey)}
+              onUnlogged={stopRestFrom}
+              onRemove={() =>
+                setDraft((d) => ({
+                  ...d,
+                  exercises: d.exercises.filter((e) => e.exercise.id !== item.exercise.id),
+                }))
+              }
+            />
+          ))}
+          <div className="span-all">
+            {picking ? (
+              <ExercisePicker onPick={addExercise} onClose={() => setPicking(false)} />
+            ) : (
+              <button type="button" className="wide" onClick={() => setPicking(true)}>
+                + Add exercise
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
     </>
   )
 }
