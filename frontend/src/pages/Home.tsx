@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { errorMessage, startWorkout, type Routine } from '../api'
+import { ForgottenWorkout } from '../components/ForgottenWorkout'
 import { WorkoutList } from '../components/WorkoutList'
 import { draftFromPlan, loadDraft, saveDraft } from '../draft'
 import { useFetch } from '../useFetch'
@@ -27,6 +28,7 @@ export function Home() {
   return (
     <>
       <h1>Gym Tracker</h1>
+      <ForgottenWorkout />
       {draft ? (
         <Link className="button primary wide" to="/workout">
           Resume {draft.title}

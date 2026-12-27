@@ -22,7 +22,9 @@ import {
   type DraftExercise,
   type DraftSet,
 } from '../draft'
+import { lateFinish, minutesSince } from '../forgotten'
 import { useSettings } from '../settings'
+import { formatTime } from '../units'
 
 const REST_STEP_SECONDS = 15
 
@@ -38,6 +40,8 @@ function Logger({ initial }: { initial: Draft }) {
   const [picking, setPicking] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  // Set when finishing long after the last set: offers to use that time instead.
+  const [lastSetAt, setLastSetAt] = useState<string | null>(null)
 
   useEffect(() => saveDraft(draft), [draft])
 
@@ -127,11 +131,23 @@ function Logger({ initial }: { initial: Draft }) {
   const logged = sets.filter((s) => s.savedId !== null).length
   const unsaved = sets.filter((s) => s.savedId === null || s.edited).length
 
-  function finish() {
+  async function finish() {
     const warning = `${unsaved} set(s) aren't ticked and won't be saved. Finish anyway?`
     if (unsaved > 0 && !confirm(warning)) return
-    leave(() => finishWorkout(draft.workoutId), `/history/${draft.workoutId}`)
+    // Ask the server: it knows when each set was ticked, on any device.
+    let late
+    try {
+      late = lateFinish((await get<Workout>(`/workouts/${draft.workoutId}`)).last_set_at)
+    } catch (e) {
+      setError(errorMessage(e))
+      return
+    }
+    if (late) setLastSetAt(late)
+    else finishAt()
   }
+
+  const finishAt = (endedAt?: string) =>
+    leave(() => finishWorkout(draft.workoutId, endedAt), `/history/${draft.workoutId}`)
 
   function discard() {
     if (!confirm('Delete this workout and everything logged in it?')) return
@@ -168,9 +184,27 @@ function Logger({ initial }: { initial: Draft }) {
         </button>
       )}
       {error && <p className="error">{error}</p>}
-      <button type="button" className="primary wide" disabled={busy || logged === 0} onClick={finish}>
-        Finish workout
-      </button>
+      {lastSetAt ? (
+        <section className="card notice" aria-label="Finish time">
+          <p>
+            Your last set was at {formatTime(lastSetAt)}, {minutesSince(lastSetAt)} minutes ago. When
+            did you finish?
+          </p>
+          <button type="button" className="primary wide" disabled={busy} onClick={() => finishAt(lastSetAt)}>
+            At {formatTime(lastSetAt)}, the last set
+          </button>
+          <button type="button" className="wide" disabled={busy} onClick={() => finishAt()}>
+            Now
+          </button>
+          <button type="button" className="quiet wide" disabled={busy} onClick={() => setLastSetAt(null)}>
+            Cancel
+          </button>
+        </section>
+      ) : (
+        <button type="button" className="primary wide" disabled={busy || logged === 0} onClick={finish}>
+          Finish workout
+        </button>
+      )}
       <button type="button" className="danger wide" disabled={busy} onClick={discard}>
         Discard workout
       </button>
