@@ -1,10 +1,20 @@
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import { deleteWorkout, errorMessage, type LoggedSet, type Workout } from '../api'
+import { EditTimes } from '../components/EditTimes'
 import { clearDraft, draftFromWorkout, loadDraft, saveDraft } from '../draft'
 import { useSettings } from '../settings'
 import { useFetch } from '../useFetch'
-import { formatDuration, formatVolume, formatWeight, formatWorkoutLength, plural, tidy, type Unit } from '../units'
+import {
+  formatDuration,
+  formatTime,
+  formatVolume,
+  formatWeight,
+  formatWorkoutLength,
+  plural,
+  tidy,
+  type Unit,
+} from '../units'
 
 function describe(set: LoggedSet, unit: Unit) {
   if (set.reps !== null) return `${formatWeight(set.weight_kg, unit)} × ${set.reps}`
@@ -18,8 +28,9 @@ export function WorkoutDetail() {
   const { id } = useParams()
   const navigate = useNavigate()
   const { unit } = useSettings()
-  const { data: workout, error: loadError } = useFetch<Workout>(`/workouts/${id}`)
+  const { data: workout, error: loadError, reload } = useFetch<Workout>(`/workouts/${id}`)
   const [error, setError] = useState('')
+  const [editing, setEditing] = useState(false)
 
   if (loadError) return <p className="error">{loadError}</p>
   if (!workout) return <p className="muted">Loading…</p>
@@ -50,10 +61,24 @@ export function WorkoutDetail() {
       <h1>{workout.routine_name ?? 'Workout'}</h1>
       <p className="muted">
         {started.toLocaleString(undefined, { dateStyle: 'full', timeStyle: 'short' })}
+        {workout.ended_at && ` to ${formatTime(workout.ended_at)}`}
         <br />
         {workout.ended_at ? formatWorkoutLength(workout.started_at, workout.ended_at) : 'In progress'} · {plural(workout.set_count, 'set')} ·{' '}
         {formatVolume(workout.volume_kg, unit)} total
       </p>
+      {editing ? (
+        <EditTimes
+          workout={workout}
+          onDone={(saved) => {
+            setEditing(false)
+            if (saved) reload()
+          }}
+        />
+      ) : (
+        <button type="button" className="wide" onClick={() => setEditing(true)}>
+          Edit times
+        </button>
+      )}
       {workout.notes && <p>{workout.notes}</p>}
       {workout.exercises.map(({ exercise, sets }) => (
         <section className="card" key={exercise.id}>

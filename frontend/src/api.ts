@@ -38,7 +38,12 @@ export type SetValues = {
   duration_s: number | null
 }
 export type SetInput = SetValues & { is_warmup: boolean }
-export type LoggedSet = SetInput & { id: number; exercise_id: number; set_number: number }
+export type LoggedSet = SetInput & {
+  id: number
+  exercise_id: number
+  set_number: number
+  logged_at: string | null // null for sets logged before this was recorded
+}
 
 export type WorkoutSummary = {
   id: number
@@ -47,6 +52,7 @@ export type WorkoutSummary = {
   routine_name: string | null
   set_count: number
   volume_kg: number
+  last_set_at: string | null
 }
 export type Workout = WorkoutSummary & {
   notes: string | null
@@ -167,8 +173,10 @@ export const startWorkout = (routineId: number | null) =>
   request<{ workout: Workout; plan: PlannedExercise[] }>('POST', '/workouts', {
     routine_id: routineId,
   })
-export const finishWorkout = (id: number) =>
-  request<Workout>('PATCH', `/workouts/${id}`, { ended_at: new Date().toISOString() })
+export const finishWorkout = (id: number, endedAt = new Date().toISOString()) =>
+  request<Workout>('PATCH', `/workouts/${id}`, { ended_at: endedAt })
+export const updateWorkoutTimes = (id: number, times: { started_at?: string; ended_at?: string }) =>
+  request<Workout>('PATCH', `/workouts/${id}`, times)
 export const deleteWorkout = (id: number) => request<void>('DELETE', `/workouts/${id}`)
 
 export const logSet = (workoutId: number, exerciseId: number, set: SetInput) =>

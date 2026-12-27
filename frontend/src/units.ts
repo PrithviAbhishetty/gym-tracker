@@ -35,6 +35,19 @@ export function formatDuration(seconds: number) {
   return hours > 0 ? `${hours}:${twoDigits(minutes)}:${rest}` : `${minutes}:${rest}`
 }
 
+/** "17:42", in the browser's own style */
+export const formatTime = (iso: string) =>
+  new Date(iso).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })
+
+/**
+ * A time for <input type="datetime-local">, which wants local time as
+ * "2026-12-27T17:42". toISOString() alone would give UTC.
+ */
+export function toLocalInput(iso: string | Date) {
+  const date = new Date(iso)
+  return new Date(date.getTime() - date.getTimezoneOffset() * 60_000).toISOString().slice(0, 16)
+}
+
 /** How long a finished workout took: "52 min" or "1 h 5 min" */
 export function formatWorkoutLength(startedAt: string, endedAt: string) {
   const ms = new Date(endedAt).getTime() - new Date(startedAt).getTime()
