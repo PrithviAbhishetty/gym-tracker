@@ -28,33 +28,39 @@ export function Home() {
   return (
     <>
       <h1>Gym Tracker</h1>
-      <ForgottenWorkout />
-      {draft ? (
-        <Link className="button primary wide" to="/workout">
-          Resume {draft.title}
-        </Link>
-      ) : (
-        <section className="card">
-          <h2>Start workout</h2>
-          {routines?.map((routine) => (
-            <button
-              type="button"
-              className="primary wide"
-              key={routine.id}
-              disabled={busy}
-              onClick={() => start(routine.id)}
-            >
-              {routine.name}
-            </button>
-          ))}
-          <button type="button" className="wide" disabled={busy} onClick={() => start(null)}>
-            Empty workout
-          </button>
-        </section>
-      )}
-      {(error || loadError) && <p className="error">{error || loadError}</p>}
-      <h2>Recent</h2>
-      <WorkoutList limit={5} />
+      <div className="two-col">
+        <div className="stack">
+          <ForgottenWorkout />
+          {draft ? (
+            <Link className="button primary wide" to="/workout">
+              Resume {draft.title}
+            </Link>
+          ) : (
+            <section className="card">
+              <h2>Start workout</h2>
+              {routines?.map((routine) => (
+                <button
+                  type="button"
+                  className="primary wide"
+                  key={routine.id}
+                  disabled={busy}
+                  onClick={() => start(routine.id)}
+                >
+                  {routine.name}
+                </button>
+              ))}
+              <button type="button" className="wide" disabled={busy} onClick={() => start(null)}>
+                Empty workout
+              </button>
+            </section>
+          )}
+          {(error || loadError) && <p className="error">{error || loadError}</p>}
+        </div>
+        <div className="stack">
+          <h2>Recent</h2>
+          <WorkoutList limit={5} />
+        </div>
+      </div>
     </>
   )
 }

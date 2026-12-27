@@ -8,7 +8,6 @@ import { Home } from './pages/Home'
 import { EditRoutine, NewRoutine } from './pages/RoutineEdit'
 import { Routines } from './pages/Routines'
 import { Settings } from './pages/Settings'
-import { WorkoutDetail } from './pages/WorkoutDetail'
 import { SettingsContext } from './settings'
 import { useTheme } from './theme'
 
@@ -55,10 +54,10 @@ function App() {
               <Route path="/" element={<Home />} />
               <Route path="/workout" element={<ActiveWorkout />} />
               <Route path="/routines" element={<Routines />} />
-              <Route path="/routines/new" element={<NewRoutine />} />
-              <Route path="/routines/:id" element={<EditRoutine />} />
+              <Route path="/routines/new" element={<Routines editor={<NewRoutine />} />} />
+              <Route path="/routines/:id" element={<Routines editor={<EditRoutine />} />} />
               <Route path="/history" element={<History />} />
-              <Route path="/history/:id" element={<WorkoutDetail />} />
+              <Route path="/history/:id" element={<History />} />
               <Route path="/progress" element={<Progress />} />
               <Route path="/body" element={<Body />} />
               <Route path="/settings" element={<Settings />} />
@@ -67,6 +66,7 @@ function App() {
           </Suspense>
         </main>
         <nav>
+          <strong className="nav-brand">Gym Tracker</strong>
           <NavLink to="/">Home</NavLink>
           <NavLink to="/routines">Routines</NavLink>
           <NavLink to="/history">History</NavLink>

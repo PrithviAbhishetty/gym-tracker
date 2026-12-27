@@ -14,6 +14,8 @@
   --pr: #b8e04a;
   --touch: 44px; /* smallest comfortable size for a thumb */
   --nav-height: calc(56px + env(safe-area-inset-bottom));
+  --sidebar: 180px; /* laptop only */
+  --hover: brightness(1.15);
 
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: var(--text);
@@ -32,6 +34,7 @@
   --shadow: rgb(0 0 0 / 20%);
   --series: #6b8f1a;
   --pr: #2f4500;
+  --hover: brightness(0.95);
 }
 
 * {
@@ -174,6 +177,8 @@ select {
 
 .notice {
   border: 1px solid var(--accent-text);
+  /* When scrolled to, stop above the bottom nav. */
+  scroll-margin-bottom: calc(var(--nav-height) + 16px);
 }
 
 /* A label above its input. */
@@ -503,4 +508,205 @@ nav a.active {
 
 .rest-timer.done button {
   color: var(--text);
+}
+
+/* --- Bigger screens ---
+   Phones get everything above. Media queries can't use CSS variables, so the
+   widths are written out: 640px and up is a tablet, 1024px and up a laptop
+   (useScreen.ts uses the same 1024px). */
+
+/* Boxes that only arrange things on bigger screens. On a phone their children
+   behave as if the box weren't there. */
+.two-col,
+.controls,
+.split,
+.pane,
+.workout-layout,
+.workout-side,
+.workout-main,
+.workout-end {
+  display: contents;
+}
+
+/* On a phone, Finish and Discard come after the exercises. */
+.workout-end > * {
+  order: 1;
+}
+
+.laptop-only,
+.nav-brand {
+  display: none;
+}
+
+@media (hover: hover) {
+  button:not(:disabled):hover,
+  .button:hover {
+    filter: var(--hover);
+  }
+
+  .list a:hover {
+    background: var(--control);
+  }
+
+  nav a:hover {
+    color: var(--text);
+  }
+}
+
+@media (min-width: 640px) {
+  main {
+    max-width: 720px;
+    padding-inline: 24px;
+  }
+
+  .rest-timer {
+    max-width: 672px;
+  }
+
+  .controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+@media (min-width: 1024px) {
+  body {
+    padding-left: var(--sidebar);
+  }
+
+  main {
+    max-width: 1200px;
+    padding: 24px 24px 48px;
+  }
+
+  nav {
+    inset: 0 auto 0 0;
+    flex-direction: column;
+    gap: 4px;
+    width: var(--sidebar);
+    height: auto;
+    padding: 20px 12px;
+    border-top: 0;
+    border-right: 1px solid var(--control);
+  }
+
+  .nav-brand {
+    display: block;
+    padding: 0 12px 12px;
+    font-size: 1.1rem;
+  }
+
+  nav a {
+    flex: none;
+    justify-content: flex-start;
+    min-height: var(--touch);
+    padding: 0 12px;
+    border-radius: 10px;
+    font-size: 1rem;
+  }
+
+  nav a.active {
+    background: var(--control);
+  }
+
+  .laptop-only {
+    display: block;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 16px;
+  }
+
+  .stack.narrow {
+    max-width: 640px;
+  }
+
+  .short {
+    max-width: 360px;
+  }
+
+  /* A list on the left, the item you picked on the right. */
+  .split {
+    display: grid;
+    grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+  }
+
+  .pane {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .list a.active {
+    outline: 2px solid var(--accent-text);
+  }
+
+  .placeholder {
+    padding-top: 56px;
+  }
+
+  /* Exercises on the left, two to a row when they fit, and a panel on the right
+     with the timers and Finish, which stays in view as you scroll. */
+  .workout-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    align-items: start;
+    gap: 24px;
+  }
+
+  .workout-main {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    align-items: start;
+    gap: 12px;
+  }
+
+  .span-all {
+    grid-column: 1 / -1;
+  }
+
+  .workout-side {
+    position: sticky;
+    top: 24px;
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .workout-end {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .workout-side .workout-timer {
+    position: static;
+  }
+
+  /* In the panel instead of floating over the exercises. */
+  .workout-side .rest-timer {
+    position: static;
+    flex-wrap: wrap;
+    max-width: none;
+    margin: 0;
+    padding: 12px;
+    box-shadow: none;
+  }
+
+  .workout-side .rest-timer strong {
+    flex-basis: 100%;
+  }
+
+  .workout-side .rest-timer button {
+    flex: 1;
+  }
 }

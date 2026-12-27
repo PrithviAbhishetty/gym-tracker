@@ -11,7 +11,7 @@ export function Body() {
   return (
     <>
       <h1>Body</h1>
-      <label className="row">
+      <label className="row short">
         <span>Date</span>
         <input
           type="date"
@@ -21,8 +21,10 @@ export function Body() {
           onChange={(e) => e.target.value && setDay(e.target.value)}
         />
       </label>
-      <BodyWeightCard day={day} />
-      <MeasurementsCard day={day} />
+      <div className="two-col">
+        <BodyWeightCard day={day} />
+        <MeasurementsCard day={day} />
+      </div>
     </>
   )
 }

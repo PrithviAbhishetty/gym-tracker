@@ -28,21 +28,25 @@ export function Progress() {
         <p className="muted">Log a workout and your progress shows up here.</p>
       ) : (
         <>
-          <Toggle label="Range" options={ranges} value={range} onChange={setRange} />
-          <select
-            aria-label="Exercise"
-            value={exerciseId}
-            onChange={(e) => setPickedId(Number(e.target.value))}
-          >
-            {exercises.map((exercise) => (
-              <option key={exercise.id} value={exercise.id}>
-                {exercise.name}
-              </option>
-            ))}
-          </select>
+          <div className="controls">
+            <Toggle label="Range" options={ranges} value={range} onChange={setRange} />
+            <select
+              aria-label="Exercise"
+              value={exerciseId}
+              onChange={(e) => setPickedId(Number(e.target.value))}
+            >
+              {exercises.map((exercise) => (
+                <option key={exercise.id} value={exercise.id}>
+                  {exercise.name}
+                </option>
+              ))}
+            </select>
+          </div>
           <ExerciseSection exerciseId={exerciseId} range={range} />
-          <WeeklyChart range={range} />
-          <RecentPRs />
+          <div className="two-col">
+            <WeeklyChart range={range} />
+            <RecentPRs />
+          </div>
         </>
       )}
     </>

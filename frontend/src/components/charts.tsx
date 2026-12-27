@@ -13,6 +13,7 @@ import {
   type TooltipContentProps,
 } from 'recharts'
 import { formatShortDate } from '../units'
+import { useLaptop } from '../useScreen'
 
 // From index.css, so charts change with the theme like everything else.
 const SERIES = 'var(--series)'
@@ -21,7 +22,8 @@ const MUTED = 'var(--muted)'
 const GRID = 'var(--control)'
 const SURFACE = 'var(--card)'
 
-const HEIGHT = 220
+// Taller on a laptop, where there's room.
+const useHeight = () => (useLaptop() ? 320 : 220)
 const margin = { top: 12, right: 12, bottom: 0, left: 0 }
 const axis = {
   stroke: GRID,
@@ -69,6 +71,7 @@ function Tip({ title, lines }: { title: string; lines: string[] }) {
 type TrendProps = { label: string; points: TrendPoint[]; format: Format; unit: string }
 
 export function TrendChart({ label, points, format, unit }: TrendProps) {
+  const height = useHeight()
   const smoothed = points.some((p) => p.average !== undefined)
 
   const tooltip = ({ active, payload }: TooltipContentProps) => {
@@ -84,7 +87,7 @@ export function TrendChart({ label, points, format, unit }: TrendProps) {
 
   return (
     <div role="img" aria-label={label}>
-      <ResponsiveContainer width="100%" height={HEIGHT}>
+      <ResponsiveContainer width="100%" height={height}>
         <LineChart data={points} margin={margin}>
           <CartesianGrid vertical={false} stroke={GRID} />
           {/* A real time scale: a two-week gap looks twice as wide as one week. */}
@@ -126,6 +129,7 @@ export function TrendChart({ label, points, format, unit }: TrendProps) {
 export type BarPoint = { time: number; value: number; note?: string }
 
 export function WeeklyBars({ label, points, format }: { label: string; points: BarPoint[]; format: Format }) {
+  const height = useHeight()
   const tooltip = ({ active, payload }: TooltipContentProps) => {
     const point = payload?.[0]?.payload as BarPoint | undefined
     if (!active || !point) return null
@@ -136,7 +140,7 @@ export function WeeklyBars({ label, points, format }: { label: string; points: B
 
   return (
     <div role="img" aria-label={label}>
-      <ResponsiveContainer width="100%" height={HEIGHT}>
+      <ResponsiveContainer width="100%" height={height}>
         <BarChart data={points} margin={margin}>
           <CartesianGrid vertical={false} stroke={GRID} />
           <XAxis {...axis} dataKey="time" tickFormatter={formatShortDate} minTickGap={16} />

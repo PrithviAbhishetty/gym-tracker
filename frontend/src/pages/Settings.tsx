@@ -21,7 +21,7 @@ export function Settings() {
   const { run, busy, error } = useAction()
 
   return (
-    <>
+    <div className="stack narrow">
       <h1>Settings</h1>
       {error && <p className="error">{error}</p>}
       <section className="card">
@@ -55,6 +55,6 @@ export function Settings() {
           the most.
         </p>
       </section>
-    </>
+    </div>
   )
 }
