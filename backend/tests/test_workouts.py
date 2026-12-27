@@ -1,4 +1,4 @@
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
 import pytest
 
@@ -109,11 +109,72 @@ def test_list_is_newest_first_and_limited(client, session):
 def test_finish_workout_stores_utc(client):
     url = f"/api/workouts/{start(client)['workout']['id']}"
     # 18:30 in India is 13:00 UTC.
-    client.patch(url, json={"ended_at": "2026-01-01T18:30:00+05:30"})
+    times = {
+        "started_at": "2026-01-01T17:30:00+05:30",
+        "ended_at": "2026-01-01T18:30:00+05:30",
+    }
+    assert client.patch(url, json=times).status_code == 200
     client.patch(url, json={"notes": "Felt strong"})
     workout = client.get(url).json()
     assert workout["ended_at"] == "2026-01-01T13:00:00Z"
     assert workout["notes"] == "Felt strong"
+
+
+def iso(when):
+    return when.isoformat()
+
+
+def test_edit_start_and_finish_times(client):
+    url = f"/api/workouts/{start(client)['workout']['id']}"
+    now = datetime.now(UTC)
+    body = {"started_at": iso(now - timedelta(hours=3)), "ended_at": iso(now)}
+    assert client.patch(url, json=body).status_code == 200
+    late = {"ended_at": iso(now - timedelta(hours=2))}
+    workout = client.patch(url, json=late).json()
+    started = datetime.fromisoformat(workout["started_at"])
+    ended = datetime.fromisoformat(workout["ended_at"])
+    assert ended - started == timedelta(hours=1)
+
+
+@pytest.mark.parametrize(
+    ("changes", "message"),
+    [
+        ({"ended_at": -2}, "has to finish after it starts"),  # before the start
+        ({"ended_at": 0}, "has to finish after it starts"),  # same as the start
+        ({"ended_at": 2}, "in the future"),
+        ({"started_at": 2}, "in the future"),
+        ({"started_at": 3}, "in the future"),  # after the finish, but future first
+    ],
+)
+def test_bad_times_are_rejected(client, changes, message):
+    workout_id = start(client)["workout"]["id"]
+    url = f"/api/workouts/{workout_id}"
+    started = datetime.now(UTC) - timedelta(hours=1)
+    client.patch(url, json={"started_at": iso(started)})
+    body = {k: iso(started + timedelta(hours=v)) for k, v in changes.items()}
+
+    response = client.patch(url, json=body)
+    assert response.status_code == 422
+    assert message in response.json()["detail"]
+    # Nothing changed.
+    assert client.get(url).json()["ended_at"] is None
+
+
+def test_start_time_cannot_be_cleared(client):
+    url = f"/api/workouts/{start(client)['workout']['id']}"
+    assert client.patch(url, json={"started_at": None}).status_code == 422
+
+
+def test_last_set_time(client, bench):
+    url = f"/api/workouts/{start(client)['workout']['id']}"
+    assert client.get(url).json()["last_set_at"] is None
+    body = {"exercise_id": bench, "weight_kg": 60, "reps": 8}
+    first = client.post(f"{url}/sets", json=body).json()
+    second = client.post(f"{url}/sets", json=body).json()
+    assert first["logged_at"] <= second["logged_at"]
+    assert client.get(url).json()["last_set_at"] == second["logged_at"]
+    [summary] = client.get("/api/workouts").json()
+    assert summary["last_set_at"] == second["logged_at"]
 
 
 def test_delete_workout(client, bench):

@@ -39,6 +39,17 @@ def test_old_database_gets_the_new_settings_column():
     assert len(inspect(engine).get_columns("usersettings")) == 3
 
 
+def test_old_sets_get_a_logged_at_column_left_empty():
+    engine = create_engine("sqlite://")
+    with engine.begin() as connection:
+        connection.execute(text("CREATE TABLE workoutset (id INTEGER, reps INTEGER)"))
+        connection.execute(text("INSERT INTO workoutset VALUES (1, 8)"))
+    add_missing_columns(engine)
+    with engine.connect() as connection:
+        row = connection.execute(text("SELECT * FROM workoutset")).one()
+    assert tuple(row) == (1, 8, None)
+
+
 def test_unknown_unit_is_rejected(client):
     response = client.patch("/api/settings", json={"preferred_unit": "stone"})
     assert response.status_code == 422

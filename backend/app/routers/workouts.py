@@ -1,6 +1,7 @@
+from datetime import UTC, datetime, timedelta
 from typing import Annotated
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, HTTPException, Query
 from sqlalchemy.orm import selectinload
 from sqlmodel import col, func, select
 
@@ -22,6 +23,9 @@ from app.schemas import (
 
 router = APIRouter(prefix="/workouts", tags=["workouts"])
 
+# Phone and server clocks can disagree by a little.
+CLOCK_SLACK = timedelta(minutes=1)
+
 
 def to_summary(workout: Workout) -> WorkoutSummary:
     working_sets = [s for s in workout.sets if not s.is_warmup]
@@ -33,6 +37,9 @@ def to_summary(workout: Workout) -> WorkoutSummary:
         set_count=len(working_sets),
         # Volume = weight x reps, the usual measure of total work done.
         volume_kg=sum((s.weight_kg or 0) * (s.reps or 0) for s in working_sets),
+        last_set_at=max(
+            (s.logged_at for s in workout.sets if s.logged_at), default=None
+        ),
     )
 
 
@@ -91,9 +98,25 @@ def update_workout(
 ) -> WorkoutDetail:
     workout = get_or_404(session, Workout, workout_id)
     # exclude_unset: only touch the fields the client actually sent.
-    workout.sqlmodel_update(changes.model_dump(exclude_unset=True))
+    updates = changes.model_dump(exclude_unset=True)
+    # Check the times as they'll be after the change, before changing anything.
+    check_times(
+        updates.get("started_at", workout.started_at),
+        updates.get("ended_at", workout.ended_at),
+    )
+    workout.sqlmodel_update(updates)
     session.commit()
     return to_detail(workout)
+
+
+def check_times(start: datetime, end: datetime | None) -> None:
+    # SQLite gives back times without a timezone. They're UTC, so say so.
+    start, end = (t and t.replace(tzinfo=t.tzinfo or UTC) for t in (start, end))
+    latest = datetime.now(UTC) + CLOCK_SLACK
+    if start > latest or (end and end > latest):
+        raise HTTPException(422, "A workout can't start or finish in the future")
+    if end and end <= start:
+        raise HTTPException(422, "A workout has to finish after it starts")
 
 
 @router.delete("/{workout_id}", status_code=204)

@@ -106,6 +106,7 @@ class SetCreate(SetUpdate):
 class SetRead(SetCreate):
     id: int
     set_number: int
+    logged_at: UtcDatetime | None
 
 
 # --- Workouts ---
@@ -117,6 +118,8 @@ class WorkoutStart(SQLModel):
 
 class WorkoutUpdate(SQLModel):
     notes: str | None = None
+    # Not None: every workout has a start. (The other two can be cleared.)
+    started_at: UtcDatetime = None  # type: ignore[assignment]
     ended_at: UtcDatetime | None = None
 
 
@@ -127,6 +130,7 @@ class WorkoutSummary(SQLModel):
     routine_name: str | None
     set_count: int
     volume_kg: float
+    last_set_at: UtcDatetime | None  # when the latest set was ticked, if known
 
 
 class ExerciseSets(SQLModel):

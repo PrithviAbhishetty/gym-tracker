@@ -153,6 +153,8 @@ class WorkoutSet(SQLModel, table=True):
     distance_m: float | None = None
     duration_s: int | None = None
     rest_seconds: int | None = None
+    # When it was ticked. Lets a forgotten workout be finished at its last set.
+    logged_at: datetime | None = utc_datetime_field(default=utc_now, nullable=True)
 
     workout: Workout = Relationship(back_populates="sets")
     exercise: Exercise = Relationship()

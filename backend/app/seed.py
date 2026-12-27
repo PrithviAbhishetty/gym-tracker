@@ -230,7 +230,12 @@ def seed() -> None:
                     )
                     minutes += duration // 60
 
-                workout.ended_at = start + timedelta(minutes=minutes)
+                # Space the sets out over the session, as if ticked as you went.
+                for i, s in enumerate(workout.sets, start=1):
+                    s.logged_at = start + timedelta(
+                        minutes=minutes * i / len(workout.sets)
+                    )
+                workout.ended_at = start + timedelta(minutes=minutes + 2)
                 session.add(workout)
             if not deload:
                 progress += 1

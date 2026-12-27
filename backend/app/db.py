@@ -30,6 +30,14 @@ def enforce_foreign_keys(connection, _record) -> None:
         connection.execute("PRAGMA foreign_keys=ON")
 
 
+# (table, column, SQL type) for columns added after the first release.
+NEW_COLUMNS = [
+    ("usersettings", "default_rest_seconds", "INTEGER NOT NULL DEFAULT 120"),
+    # Older sets keep NULL: nobody knows when they were logged.
+    ("workoutset", "logged_at", "DATETIME"),
+]
+
+
 def add_missing_columns(engine: Engine) -> None:
     """Add columns that are newer than an existing local database.
 
@@ -38,15 +46,15 @@ def add_missing_columns(engine: Engine) -> None:
     """
     if engine.dialect.name != "sqlite":
         return
-    columns = {c["name"] for c in inspect(engine).get_columns("usersettings")}
-    if "default_rest_seconds" not in columns:
-        with engine.begin() as connection:
-            connection.execute(
-                text(
-                    "ALTER TABLE usersettings "
-                    "ADD COLUMN default_rest_seconds INTEGER NOT NULL DEFAULT 120"
+    inspector = inspect(engine)
+    for table, column, sql_type in NEW_COLUMNS:
+        if not inspector.has_table(table):
+            continue
+        if column not in {c["name"] for c in inspector.get_columns(table)}:
+            with engine.begin() as connection:
+                connection.execute(
+                    text(f"ALTER TABLE {table} ADD COLUMN {column} {sql_type}")
                 )
-            )
 
 
 def create_db_and_tables() -> None:
