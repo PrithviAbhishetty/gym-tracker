@@ -16,6 +16,13 @@ A personal gym tracker for logging workouts, reusing routines and charting progr
 | --- | --- | --- |
 | ![Logging sets](docs/screenshots/workout.png) | ![Progress charts](docs/screenshots/progress.png) | ![Body weight and measurements](docs/screenshots/body.png) |
 
+On a laptop the tabs move to a sidebar, and pages use the extra room: exercises
+in two columns with the timers beside them, and History and Routines show the
+list next to whatever you pick.
+
+<img src="docs/screenshots/laptop-workout.png" alt="Logging a workout on a laptop" width="640">
+<img src="docs/screenshots/laptop-history.png" alt="History list beside a workout on a laptop" width="640">
+
 There's a light theme too:
 
 <img src="docs/screenshots/workout-light.png" alt="Logging sets in light mode" width="300">
@@ -77,6 +84,7 @@ backend/
 frontend/
   src/App.tsx      Page routes and navigation
   src/api.ts       Typed client for the backend
+  src/useScreen.ts  Phone or laptop, for pages that differ between them
   src/theme.ts     Light and dark mode
   src/draft.ts     The workout in progress, kept in localStorage
   src/pages/       One component per page
