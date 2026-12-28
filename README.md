@@ -1,4 +1,4 @@
-# Gym Tracker
+# GymBuddy
 
 A personal gym tracker for logging workouts, reusing routines and charting progress over time.
 
@@ -31,9 +31,13 @@ equipment or difficulty.
 
 There's a light theme too:
 
-<img src="docs/screenshots/workout-light.png" alt="Logging sets in light mode" width="300">
+<img src="docs/screenshots/home-light.png" alt="Home in light mode" width="300"> <img src="docs/screenshots/workout-light.png" alt="Logging sets in light mode" width="300">
 
 These show the dummy data from the seed script.
+
+The logo is in [docs/brand](docs/brand): the vector paths, and the script that
+makes the favicon and app icons from them. The UI font is
+[Geist](https://vercel.com/font), bundled with the app.
 
 ## Running locally
 
