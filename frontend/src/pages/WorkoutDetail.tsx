@@ -9,19 +9,21 @@ import {
   formatDuration,
   formatTime,
   formatVolume,
-  formatWeight,
   formatWorkoutLength,
-  plural,
+  fromKg,
   tidy,
   type Unit,
 } from '../units'
 
-function describe(set: LoggedSet, unit: Unit) {
-  if (set.reps !== null) return `${formatWeight(set.weight_kg, unit)} × ${set.reps}`
-  const parts = []
-  if (set.distance_m !== null) parts.push(`${tidy(set.distance_m / 1000)} km`)
-  if (set.duration_s !== null) parts.push(formatDuration(set.duration_s))
-  return parts.join(' in ')
+/** The two number columns of a set, as text, without units (the header has them). */
+function cells(set: LoggedSet, unit: Unit): [string, string] {
+  if (set.reps !== null) {
+    return [set.weight_kg === null ? 'BW' : tidy(Math.round(fromKg(set.weight_kg, unit) * 100) / 100), String(set.reps)]
+  }
+  return [
+    set.distance_m === null ? '–' : tidy(set.distance_m / 1000),
+    set.duration_s === null ? '–' : formatDuration(set.duration_s),
+  ]
 }
 
 type Props = { id: string; onChanged?: () => void } // onChanged: after an edit or delete
@@ -64,10 +66,27 @@ export function WorkoutDetail({ id, onChanged }: Props) {
       <p className="muted">
         {started.toLocaleString(undefined, { dateStyle: 'full', timeStyle: 'short' })}
         {workout.ended_at && ` to ${formatTime(workout.ended_at)}`}
-        <br />
-        {workout.ended_at ? formatWorkoutLength(workout.started_at, workout.ended_at) : 'In progress'} · {plural(workout.set_count, 'set')} ·{' '}
-        {formatVolume(workout.volume_kg, unit)} total
       </p>
+      <dl className="stats">
+        <div>
+          <dt>Duration</dt>
+          <dd>
+            <strong>{workout.ended_at ? formatWorkoutLength(workout.started_at, workout.ended_at) : 'In progress'}</strong>
+          </dd>
+        </div>
+        <div>
+          <dt>Sets</dt>
+          <dd>
+            <strong>{workout.set_count}</strong>
+          </dd>
+        </div>
+        <div>
+          <dt>Volume</dt>
+          <dd>
+            <strong>{formatVolume(workout.volume_kg, unit)}</strong>
+          </dd>
+        </div>
+      </dl>
       {editing ? (
         <EditTimes
           workout={workout}
@@ -80,23 +99,43 @@ export function WorkoutDetail({ id, onChanged }: Props) {
           }}
         />
       ) : (
-        <button type="button" className="wide" onClick={() => setEditing(true)}>
+        <button type="button" className="edit-times" onClick={() => setEditing(true)}>
           Edit times
         </button>
       )}
       {workout.notes && <p>{workout.notes}</p>}
-      {workout.exercises.map(({ exercise, sets }) => (
-        <section className="card" key={exercise.id}>
-          <h2>{exercise.name}</h2>
-          <ul className="plain">
-            {sets.map((set) => (
-              <li key={set.id}>
-                {describe(set, unit)} {set.is_warmup && <span className="muted">warm-up</span>}
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
+      <div className="exercise-grid">
+        {workout.exercises.map(({ exercise, sets }) => {
+          const cardio = exercise.kind === 'cardio'
+          let count = 0 // working sets are numbered; warm-ups show W
+          return (
+            <section className="card" key={exercise.id} aria-label={exercise.name}>
+              <h2>{exercise.name}</h2>
+              <table className="sets-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Set</th>
+                    <th scope="col">{cardio ? 'km' : unit}</th>
+                    <th scope="col">{cardio ? 'Time' : 'Reps'}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {sets.map((set) => {
+                    const [first, second] = cells(set, unit)
+                    return (
+                      <tr key={set.id} className={set.is_warmup ? 'warmup' : undefined}>
+                        <td>{set.is_warmup ? <abbr title="Warm-up">W</abbr> : ++count}</td>
+                        <td>{first}</td>
+                        <td>{second}</td>
+                      </tr>
+                    )
+                  })}
+                </tbody>
+              </table>
+            </section>
+          )
+        })}
+      </div>
       {error && <p className="error">{error}</p>}
       {!workout.ended_at && !otherInProgress && (
         <button type="button" className="primary wide" onClick={() => resume(workout)}>

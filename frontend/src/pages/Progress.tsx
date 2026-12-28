@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useSearchParams } from 'react-router'
 import type { Exercise, ExerciseProgress, Range } from '../api'
+import { ProgressSwitch } from '../components/Nav'
 import { ExerciseChart } from '../components/ExerciseChart'
 import { RecentPRs } from '../components/RecentPRs'
 import { Toggle } from '../components/Toggle'
@@ -29,6 +30,7 @@ export function Progress() {
   return (
     <>
       <h1>Progress</h1>
+      <ProgressSwitch />
       {exerciseId === undefined ? (
         <p className="muted">Log a workout and your progress shows up here.</p>
       ) : (

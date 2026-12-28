@@ -19,7 +19,7 @@ import { useLaptop } from '../useScreen'
 const SERIES = 'var(--series)'
 const HIGHLIGHT = 'var(--pr)' // marks PRs, the one thing meant to stand out
 const MUTED = 'var(--muted)'
-const GRID = 'var(--control)'
+const GRID = 'var(--border)'
 const SURFACE = 'var(--card)'
 
 // Taller on a laptop, where there's room.
@@ -197,9 +197,9 @@ export function DataTable({ columns, rows }: DataTableProps) {
 
 export function StatTiles({ tiles }: { tiles: [label: string, value: string, detail?: string][] }) {
   return (
-    <dl className="tiles">
+    <dl className="stats">
       {tiles.map(([label, value, detail]) => (
-        <div className="card" key={label}>
+        <div key={label}>
           <dt className="muted">{label}</dt>
           <dd>
             <strong>{value}</strong>

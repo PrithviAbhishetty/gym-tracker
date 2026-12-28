@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Info } from 'lucide-react'
 import { Navigate, useNavigate } from 'react-router'
 import {
   ApiError,
@@ -27,6 +28,8 @@ import { useSettings } from '../settings'
 import { formatTime, formatVolume, plural } from '../units'
 
 const REST_STEP_SECONDS = 15
+// Set once the logging tip has been seen, so it only shows by itself once.
+const TIP_SEEN_KEY = 'gym-tracker:tip-seen'
 
 export function ActiveWorkout() {
   const [draft] = useState(loadDraft)
@@ -43,10 +46,18 @@ function Logger({ initial }: { initial: Draft }) {
   // Set when finishing long after the last set: offers to use that time instead.
   const [lastSetAt, setLastSetAt] = useState<string | null>(null)
   const askRef = useRef<HTMLElement>(null)
+  const [showTip, setShowTip] = useState(() => !localStorage.getItem(TIP_SEEN_KEY))
+
+  useEffect(() => {
+    localStorage.setItem(TIP_SEEN_KEY, '1')
+  }, [])
 
   useEffect(() => {
     // On a phone the question appears at the bottom, maybe below the screen.
-    if (lastSetAt) askRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+    if (lastSetAt) askRef.current?.scrollIntoView({
+        block: 'nearest',
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      })
   }, [lastSetAt])
 
   useEffect(() => saveDraft(draft), [draft])
@@ -174,10 +185,17 @@ function Logger({ initial }: { initial: Draft }) {
       <div className="workout-layout">
         <aside className="workout-side" aria-label="This workout">
           {draft.startedAt && <WorkoutTimer startedAt={draft.startedAt} />}
-          <p className="muted">
-            Tick a set to log it, and again to undo. Tap its number to mark it as a warm-up.
-            <span className="laptop-only">Or press Enter in a set's boxes to tick it.</span>
-          </p>
+          {showTip ? (
+            <p className="muted" id="logging-tip">
+              Tick a set to log it, and again to undo. Tap its number to mark it as a warm-up.
+              <span className="laptop-only">Or press Enter in a set's boxes to tick it.</span>
+            </p>
+          ) : (
+            <button type="button" className="quiet tip-button" onClick={() => setShowTip(true)}>
+              <Info size={16} aria-hidden />
+              How to log sets
+            </button>
+          )}
           <p className="laptop-only">
             {plural(logged, 'set')} logged · {formatVolume(volumeKg, unit)}
           </p>

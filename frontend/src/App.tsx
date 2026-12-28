@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { BrowserRouter, NavLink, Route, Routes } from 'react-router'
+import { BrowserRouter, Route, Routes } from 'react-router'
 import { errorMessage, get, updateSettings, type Settings as SettingsData } from './api'
+import { Nav } from './components/Nav'
 import { CornerButtons } from './components/ThemeButton'
 import { ActiveWorkout } from './pages/ActiveWorkout'
 import { History } from './pages/History'
@@ -69,19 +70,7 @@ function App() {
             </Routes>
           </Suspense>
         </main>
-        <nav>
-          <strong className="nav-brand">Gym Tracker</strong>
-          <NavLink to="/">Home</NavLink>
-          <NavLink to="/routines">Routines</NavLink>
-          <NavLink to="/exercises">Exercises</NavLink>
-          <NavLink to="/history">History</NavLink>
-          <NavLink to="/progress">Progress</NavLink>
-          <NavLink to="/body">Body</NavLink>
-          {/* On a phone, Settings is the gear at the top: six tabs is enough. */}
-          <NavLink className="nav-settings" to="/settings">
-            Settings
-          </NavLink>
-        </nav>
+        <Nav />
       </BrowserRouter>
     </SettingsContext>
   )

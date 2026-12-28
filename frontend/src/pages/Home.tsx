@@ -2,6 +2,10 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { errorMessage, startWorkout, type Routine } from '../api'
 import { ForgottenWorkout } from '../components/ForgottenWorkout'
+import { ChevronRight } from 'lucide-react'
+import { Logo } from '../components/Logo'
+import { ThisWeek } from '../components/ThisWeek'
+import { plural } from '../units'
 import { WorkoutList } from '../components/WorkoutList'
 import { draftFromPlan, loadDraft, saveDraft } from '../draft'
 import { useFetch } from '../useFetch'
@@ -27,7 +31,10 @@ export function Home() {
 
   return (
     <>
-      <h1>Gym Tracker</h1>
+      <h1 className="brand">
+        <Logo size={40} />
+        GymBuddy
+      </h1>
       <div className="two-col">
         <div className="stack">
           <ForgottenWorkout />
@@ -38,15 +45,22 @@ export function Home() {
           ) : (
             <section className="card">
               <h2>Start workout</h2>
+              {/* Quiet rows, not solid buttons: several solid buttons would all shout. */}
               {routines?.map((routine) => (
                 <button
                   type="button"
-                  className="primary wide"
+                  className="start-row"
                   key={routine.id}
                   disabled={busy}
+                  aria-label={routine.name}
+                  aria-describedby={`routine-${routine.id}`}
                   onClick={() => start(routine.id)}
                 >
-                  {routine.name}
+                  <strong>{routine.name}</strong>
+                  <span className="muted" id={`routine-${routine.id}`}>
+                    {plural(routine.exercises.length, 'exercise')}
+                  </span>
+                  <ChevronRight size={18} aria-hidden />
                 </button>
               ))}
               <button type="button" className="wide" disabled={busy} onClick={() => start(null)}>
@@ -57,7 +71,8 @@ export function Home() {
           {(error || loadError) && <p className="error">{error || loadError}</p>}
         </div>
         <div className="stack">
-          <h2>Recent</h2>
+          <ThisWeek />
+          <h2 className="section-title">Recent workouts</h2>
           <WorkoutList limit={5} />
         </div>
       </div>

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { ProgressSwitch } from '../components/Nav'
 import { BodyWeightCard } from '../components/BodyWeightCard'
 import { MeasurementsCard } from '../components/MeasurementsCard'
 
@@ -11,6 +12,7 @@ export function Body() {
   return (
     <>
       <h1>Body</h1>
+      <ProgressSwitch />
       <label className="row short">
         <span>Date</span>
         <input

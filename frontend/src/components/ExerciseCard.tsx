@@ -128,7 +128,7 @@ export function ExerciseCard(props: Props) {
       <div className="set-row set-head muted" aria-hidden>
         <span>Set</span>
         <span>{cardio ? 'km' : unit}</span>
-        <span>{cardio ? 'min' : 'reps'}</span>
+        <span>{cardio ? 'min' : 'Reps'}</span>
       </div>
       {item.sets.map((set, i) => (
         <SetRow
@@ -144,7 +144,7 @@ export function ExerciseCard(props: Props) {
         />
       ))}
       {error && <p className="error">{error}</p>}
-      <button type="button" className="wide" onClick={addSet}>
+      <button type="button" className="wide add-set" onClick={addSet}>
         + Add set
       </button>
     </section>
