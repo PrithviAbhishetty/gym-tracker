@@ -1,10 +1,12 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { BrowserRouter, NavLink, Route, Routes } from 'react-router'
 import { errorMessage, get, updateSettings, type Settings as SettingsData } from './api'
-import { ThemeButton } from './components/ThemeButton'
+import { CornerButtons } from './components/ThemeButton'
 import { ActiveWorkout } from './pages/ActiveWorkout'
 import { History } from './pages/History'
 import { Home } from './pages/Home'
+import { ExerciseDetail } from './pages/ExerciseDetail'
+import { Exercises } from './pages/Exercises'
 import { EditRoutine, NewRoutine } from './pages/RoutineEdit'
 import { Routines } from './pages/Routines'
 import { Settings } from './pages/Settings'
@@ -48,7 +50,7 @@ function App() {
     >
       <BrowserRouter>
         <main>
-          <ThemeButton />
+          <CornerButtons />
           <Suspense fallback={<p className="muted">Loading…</p>}>
             <Routes>
               <Route path="/" element={<Home />} />
@@ -56,6 +58,8 @@ function App() {
               <Route path="/routines" element={<Routines />} />
               <Route path="/routines/new" element={<Routines editor={<NewRoutine />} />} />
               <Route path="/routines/:id" element={<Routines editor={<EditRoutine />} />} />
+              <Route path="/exercises" element={<Exercises />} />
+              <Route path="/exercises/:id" element={<Exercises detail={<ExerciseDetail />} />} />
               <Route path="/history" element={<History />} />
               <Route path="/history/:id" element={<History />} />
               <Route path="/progress" element={<Progress />} />
@@ -69,10 +73,14 @@ function App() {
           <strong className="nav-brand">Gym Tracker</strong>
           <NavLink to="/">Home</NavLink>
           <NavLink to="/routines">Routines</NavLink>
+          <NavLink to="/exercises">Exercises</NavLink>
           <NavLink to="/history">History</NavLink>
           <NavLink to="/progress">Progress</NavLink>
           <NavLink to="/body">Body</NavLink>
-          <NavLink to="/settings">Settings</NavLink>
+          {/* On a phone, Settings is the gear at the top: six tabs is enough. */}
+          <NavLink className="nav-settings" to="/settings">
+            Settings
+          </NavLink>
         </nav>
       </BrowserRouter>
     </SettingsContext>

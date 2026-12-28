@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { createExercise, errorMessage, type Exercise } from '../api'
+import { muscleList } from '../muscles'
 import { useFetch } from '../useFetch'
 
 type Props = { onPick: (exercise: Exercise) => void; onClose: () => void }
@@ -41,7 +42,7 @@ export function ExercisePicker({ onPick, onClose }: Props) {
         {matches.map((exercise) => (
           <button type="button" key={exercise.id} onClick={() => onPick(exercise)}>
             {exercise.name}
-            <span className="muted">{exercise.muscle_group}</span>
+            <span className="muted">{muscleList(exercise.primary_muscles)}</span>
           </button>
         ))}
       </div>

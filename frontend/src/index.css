@@ -63,7 +63,7 @@ p {
 }
 
 h1 {
-  padding-right: 48px; /* room for the theme button */
+  padding-right: 96px; /* room for the corner buttons */
   font-size: 1.6rem;
 }
 
@@ -112,17 +112,27 @@ select {
   opacity: 1;
 }
 
-.theme-button {
+.corner {
   position: absolute;
   top: 10px;
   right: 8px;
+  display: flex;
+}
+
+.icon-button {
+  display: flex;
+  align-items: center;
   width: var(--touch);
   padding: 0;
   color: var(--muted);
   background: transparent;
 }
 
-.theme-button svg {
+.icon-button.active {
+  color: var(--accent-text);
+}
+
+.icon-button svg {
   display: block;
   margin: auto;
   fill: none;
@@ -271,6 +281,74 @@ summary {
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+/* --- Exercises --- */
+
+.filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.badge {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border: 1px solid var(--muted);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--control);
+  font-size: 0.9rem;
+}
+
+/* The main muscles: filled, so they read as the main ones without colour alone. */
+.chip.main {
+  color: var(--on-accent);
+  background: var(--accent);
+  font-weight: 600;
+}
+
+.tips {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding-left: 20px;
+}
+
+.variations li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.variations a {
+  min-height: 0;
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.back {
+  align-self: flex-start;
+  min-height: var(--touch);
+  align-content: center;
+  text-decoration: none;
 }
 
 /* --- Charts --- */
@@ -534,7 +612,8 @@ nav a.active {
 }
 
 .laptop-only,
-.nav-brand {
+.nav-brand,
+.nav-settings {
   display: none;
 }
 
@@ -590,6 +669,20 @@ nav a.active {
     padding: 20px 12px;
     border-top: 0;
     border-right: 1px solid var(--control);
+  }
+
+  /* The sidebar has room for Settings, so the gear goes. */
+  .nav-settings {
+    display: flex;
+  }
+
+  .corner-settings,
+  .split .back {
+    display: none;
+  }
+
+  h1 {
+    padding-right: 48px;
   }
 
   .nav-brand {

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSearchParams } from 'react-router'
 import type { Exercise, ExerciseProgress, Range } from '../api'
 import { ExerciseChart } from '../components/ExerciseChart'
 import { RecentPRs } from '../components/RecentPRs'
@@ -15,7 +16,11 @@ const ranges = [
 export function Progress() {
   // Sorted by the backend, most trained first, so the first is a good default.
   const { data: exercises, error } = useFetch<Exercise[]>('/progress/exercises')
-  const [pickedId, setPickedId] = useState<number | null>(null)
+  // ?exercise=5 opens that exercise, as linked from the Exercises tab.
+  const [params] = useSearchParams()
+  const [pickedId, setPickedId] = useState<number | null>(
+    params.get('exercise') ? Number(params.get('exercise')) : null,
+  )
   const [range, setRange] = useState<Range>('12w')
   const exerciseId = pickedId ?? exercises?.[0]?.id
 

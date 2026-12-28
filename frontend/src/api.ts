@@ -1,4 +1,5 @@
 // Typed client for the backend. These types mirror backend/app/schemas.py.
+import type { Difficulty, Equipment, Muscle } from './muscles'
 import type { Unit } from './units'
 
 export type Settings = { preferred_unit: Unit; default_rest_seconds: number }
@@ -7,8 +8,21 @@ export type Exercise = {
   id: number
   name: string
   kind: 'strength' | 'cardio'
-  muscle_group: string | null
-  equipment: string | null
+  difficulty: Difficulty | null
+  primary_muscles: Muscle[]
+  secondary_muscles: Muscle[]
+  equipment: Equipment[]
+  is_custom: boolean
+}
+
+/** One exercise with its whole guide. */
+export type ExerciseDetail = Exercise & {
+  how_to: string | null
+  form_tips: string[]
+  common_mistakes: string[]
+  injury_risks: string[]
+  variations: { exercise: Exercise; note: string }[]
+  trained: boolean
 }
 
 export type Targets = {
