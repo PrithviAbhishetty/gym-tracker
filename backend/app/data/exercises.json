@@ -1,0 +1,822 @@
+[
+  {
+    "name": "Bench Press", "difficulty": "intermediate",
+    "primary": ["chest"], "secondary": ["front_delts", "triceps"], "equipment": ["barbell", "bench"],
+    "how_to": "Lie on the bench, lower the bar to your mid-chest with control, then press it back up over your shoulders.",
+    "tips": ["Squeeze your shoulder blades together and keep them pinned to the bench.", "Keep your feet flat and drive through them.", "Grip a little wider than shoulder width, wrists stacked over elbows."],
+    "mistakes": ["Bouncing the bar off your chest.", "Flaring the elbows out to 90 degrees.", "Lifting your hips off the bench."],
+    "risks": ["Shoulder strain from flared elbows or a too-wide grip.", "Use a spotter or safety arms when going heavy."],
+    "variations": [
+      ["Incline Bench Press", "Incline Bench Press shifts more of the work to the upper chest and front delts."],
+      ["Decline Bench Press", "Decline Bench Press puts more emphasis on the lower chest, with a shorter range of motion."],
+      ["Close-Grip Bench Press", "Close-Grip Bench Press moves the hands in, so the triceps do more and the chest less."],
+      ["Dumbbell Bench Press", "Dumbbell Bench Press gives a deeper stretch and makes each side work on its own."],
+      ["Machine Chest Press", "Machine Chest Press follows a fixed path, so it's easier to push hard without a spotter."],
+      ["Push-up", "Push-up is the bodyweight version, and also works the core."]
+    ]
+  },
+  {
+    "name": "Incline Bench Press", "difficulty": "intermediate",
+    "primary": ["chest"], "secondary": ["front_delts", "triceps"], "equipment": ["barbell", "bench"],
+    "how_to": "On a bench set to about 30 degrees, lower the bar to your upper chest, then press it back up.",
+    "tips": ["Keep the incline low, around 30 degrees: steeper turns it into a shoulder press.", "Touch the bar just below the collarbones."],
+    "mistakes": ["Setting the bench too steep.", "Arching so much that it becomes a flat press."],
+    "risks": ["Shoulder strain if the bar drifts toward your face or the elbows flare."],
+    "variations": [
+      ["Incline Dumbbell Press", "Incline Dumbbell Press lets each arm move freely and gives a deeper stretch."]
+    ]
+  },
+  {
+    "name": "Decline Bench Press", "difficulty": "intermediate",
+    "primary": ["chest"], "secondary": ["triceps", "front_delts"], "equipment": ["barbell", "bench"],
+    "how_to": "With your legs hooked on a decline bench, lower the bar to your lower chest and press it back up.",
+    "tips": ["Secure your legs before unracking.", "Lower the bar to the bottom of the chest."],
+    "mistakes": ["Unracking without a spotter: the angle makes it awkward.", "Letting the bar drift toward the neck."],
+    "risks": ["Blood rushing to the head; sit up slowly between sets."],
+    "variations": [
+      ["Dip", "Dip works the lower chest in a similar way, using bodyweight."]
+    ]
+  },
+  {
+    "name": "Close-Grip Bench Press", "difficulty": "intermediate",
+    "primary": ["triceps"], "secondary": ["chest", "front_delts"], "equipment": ["barbell", "bench"],
+    "how_to": "Bench press with your hands about shoulder width apart, keeping the elbows tucked close to your sides.",
+    "tips": ["Shoulder width is close enough: narrower strains the wrists.", "Lower the bar to the lower chest with elbows tucked."],
+    "mistakes": ["Gripping so narrow that the wrists bend.", "Letting the elbows flare out."],
+    "risks": ["Wrist and elbow strain with too narrow a grip."],
+    "variations": [
+      ["Skull Crusher", "Skull Crusher isolates the triceps without the chest helping."],
+      ["Dip", "Dip is a bodyweight press that also leans on the triceps."]
+    ]
+  },
+  {
+    "name": "Dumbbell Bench Press", "difficulty": "beginner",
+    "primary": ["chest"], "secondary": ["front_delts", "triceps"], "equipment": ["dumbbell", "bench"],
+    "how_to": "Lying on a flat bench, lower a dumbbell in each hand to the sides of your chest, then press them back up.",
+    "tips": ["Kick the dumbbells up from your knees as you lie back.", "Lower until you feel a stretch across the chest.", "Press up and slightly in, without banging the dumbbells together."],
+    "mistakes": ["Dropping the dumbbells too fast at the bottom.", "Flaring the elbows straight out."],
+    "risks": ["Shoulder strain from going too deep with heavy weight."],
+    "variations": [
+      ["Incline Dumbbell Press", "Incline Dumbbell Press targets the upper chest more."],
+      ["Dumbbell Fly", "Dumbbell Fly keeps the arms nearly straight to isolate the chest."]
+    ]
+  },
+  {
+    "name": "Incline Dumbbell Press", "difficulty": "beginner",
+    "primary": ["chest"], "secondary": ["front_delts", "triceps"], "equipment": ["dumbbell", "bench"],
+    "how_to": "On a bench set to about 30 degrees, lower a dumbbell in each hand to your upper chest, then press them up.",
+    "tips": ["Keep the shoulder blades back and down.", "Use a low incline, about 30 degrees."],
+    "mistakes": ["Setting the bench too steep, so the shoulders take over.", "Cutting the range short at the bottom."],
+    "risks": ["Shoulder strain from heavy weights at a deep stretch."],
+    "variations": []
+  },
+  {
+    "name": "Dumbbell Fly", "difficulty": "beginner",
+    "primary": ["chest"], "secondary": ["front_delts"], "equipment": ["dumbbell", "bench"],
+    "how_to": "Lying on a bench with arms slightly bent, open them out wide until you feel a chest stretch, then bring the dumbbells back together.",
+    "tips": ["Keep a slight, fixed bend in the elbows.", "Think of hugging a barrel.", "Use lighter weights than you press."],
+    "mistakes": ["Bending the elbows more as you lower, turning it into a press.", "Going too heavy and too deep."],
+    "risks": ["Shoulder and biceps-tendon strain from heavy weights in the stretched position."],
+    "variations": [
+      ["Cable Fly", "Cable Fly keeps tension on the chest through the whole movement."]
+    ]
+  },
+  {
+    "name": "Cable Fly", "difficulty": "beginner",
+    "primary": ["chest"], "secondary": ["front_delts"], "equipment": ["cable"],
+    "how_to": "Standing between two high cable pulleys, bring the handles together in front of your chest in a wide arc.",
+    "tips": ["Stagger your feet and lean slightly forward for balance.", "Set the pulleys low to hit the upper chest, high for the lower chest."],
+    "mistakes": ["Pulling with the arms bent, like a press.", "Letting the weight yank your arms back."],
+    "risks": ["Shoulder strain if you let the handles pull too far back."],
+    "variations": [
+      ["Machine Chest Press", "Machine Chest Press is a pressing alternative on a machine."]
+    ]
+  },
+  {
+    "name": "Push-up", "difficulty": "beginner",
+    "primary": ["chest"], "secondary": ["triceps", "front_delts", "abs"], "equipment": ["bodyweight"],
+    "how_to": "From a plank with hands under your shoulders, lower your chest to the floor and push back up, keeping your body straight.",
+    "tips": ["Keep a straight line from head to heels: squeeze glutes and abs.", "Elbows at about 45 degrees from your body."],
+    "mistakes": ["Hips sagging or piking up.", "Only going halfway down."],
+    "risks": ["Wrist discomfort; holding dumbbells or push-up handles keeps the wrists straight."],
+    "variations": [
+      ["Dip", "Dip is a harder bodyweight press with more triceps and lower chest."]
+    ]
+  },
+  {
+    "name": "Dip", "difficulty": "intermediate",
+    "primary": ["chest", "triceps"], "secondary": ["front_delts"], "equipment": ["dip_bars"],
+    "how_to": "Supporting yourself on parallel bars, lower your body until your shoulders are just below your elbows, then press back up.",
+    "tips": ["Lean forward to work the chest more; stay upright for the triceps.", "Keep the shoulders down, away from your ears."],
+    "mistakes": ["Dropping too deep, past what your shoulders can handle.", "Shrugging the shoulders up."],
+    "risks": ["Shoulder strain at the bottom; stop at a comfortable depth.", "Use an assisted dip machine or a band if you can't do full reps yet."],
+    "variations": [
+      ["Tricep Pushdown", "Tricep Pushdown isolates the triceps with less stress on the shoulders."]
+    ]
+  },
+  {
+    "name": "Machine Chest Press", "difficulty": "beginner",
+    "primary": ["chest"], "secondary": ["front_delts", "triceps"], "equipment": ["machine"],
+    "how_to": "Sitting with the handles at mid-chest height, press them forward until your arms are straight, then return with control.",
+    "tips": ["Set the seat so the handles line up with your mid-chest.", "Keep your back against the pad."],
+    "mistakes": ["Seat too high or low, so the shoulders do the work.", "Letting the weight stack slam between reps."],
+    "risks": ["Low; a good choice for training close to failure without a spotter."],
+    "variations": []
+  },
+  {
+    "name": "Overhead Press", "difficulty": "intermediate",
+    "primary": ["front_delts"], "secondary": ["side_delts", "triceps", "upper_back", "abs"], "equipment": ["barbell"],
+    "how_to": "Standing with the bar on your front shoulders, press it straight overhead until your arms lock out, then lower it back.",
+    "tips": ["Squeeze your glutes and brace your abs so you don't lean back.", "Move your head back out of the way, then through once the bar passes your face.", "Finish with the bar over the middle of your feet."],
+    "mistakes": ["Leaning back and turning it into an incline press.", "Pressing the bar forward instead of straight up."],
+    "risks": ["Lower back strain from arching.", "Shoulder impingement if mobility is limited."],
+    "variations": [
+      ["Seated Dumbbell Shoulder Press", "Seated Dumbbell Shoulder Press supports the back and lets each arm work on its own."],
+      ["Arnold Press", "Arnold Press adds a rotation that brings in more of the front delts."]
+    ]
+  },
+  {
+    "name": "Seated Dumbbell Shoulder Press", "difficulty": "beginner",
+    "primary": ["front_delts"], "secondary": ["side_delts", "triceps"], "equipment": ["dumbbell", "bench"],
+    "how_to": "Sitting on an upright bench, press a dumbbell in each hand from shoulder height to overhead, then lower them back.",
+    "tips": ["Set the bench just short of vertical.", "Lower until the dumbbells are about level with your ears."],
+    "mistakes": ["Arching off the backrest.", "Clanging the dumbbells together at the top."],
+    "risks": ["Shoulder strain from lowering too far with heavy weights."],
+    "variations": [
+      ["Arnold Press", "Arnold Press starts with palms facing you and rotates them out as you press."]
+    ]
+  },
+  {
+    "name": "Arnold Press", "difficulty": "intermediate",
+    "primary": ["front_delts"], "secondary": ["side_delts", "triceps"], "equipment": ["dumbbell", "bench"],
+    "how_to": "Start with dumbbells at chin height, palms facing you, then rotate your palms forward as you press overhead.",
+    "tips": ["Make the rotation smooth, finishing it as the arms straighten.", "Use lighter weights than a normal press."],
+    "mistakes": ["Rushing the rotation.", "Arching the back to finish the rep."],
+    "risks": ["Shoulder irritation for people with impingement; skip it if it pinches."],
+    "variations": []
+  },
+  {
+    "name": "Lateral Raise", "difficulty": "beginner",
+    "primary": ["side_delts"], "secondary": ["traps"], "equipment": ["dumbbell"],
+    "how_to": "Standing with a dumbbell in each hand, raise your arms out to the sides to shoulder height, then lower them slowly.",
+    "tips": ["Lead with the elbows, keeping a slight bend.", "Stop at shoulder height.", "Light weight and control beat heavy swinging."],
+    "mistakes": ["Swinging the body to lift the weight.", "Shrugging, so the traps take over."],
+    "risks": ["Shoulder impingement from raising too high or rotating the thumbs down."],
+    "variations": [
+      ["Cable Lateral Raise", "Cable Lateral Raise keeps tension on the side delts at the bottom, where dumbbells go slack."]
+    ]
+  },
+  {
+    "name": "Cable Lateral Raise", "difficulty": "beginner",
+    "primary": ["side_delts"], "secondary": ["traps"], "equipment": ["cable"],
+    "how_to": "Standing side-on to a low pulley, hold the handle in the far hand and raise your arm out to the side to shoulder height.",
+    "tips": ["Stand a step away from the stack so the cable pulls across your body.", "Hold the machine with your free hand for balance."],
+    "mistakes": ["Leaning away to cheat the weight up.", "Going too heavy."],
+    "risks": ["Low with light weight; shoulder irritation if you go too high."],
+    "variations": []
+  },
+  {
+    "name": "Rear Delt Fly", "difficulty": "beginner",
+    "primary": ["rear_delts"], "secondary": ["upper_back"], "equipment": ["dumbbell"],
+    "how_to": "Hinged forward with a flat back, raise the dumbbells out to the sides with slightly bent arms, squeezing behind the shoulders.",
+    "tips": ["Keep the arms wide and slightly bent.", "Think of pushing the dumbbells out to the walls, not up to the ceiling."],
+    "mistakes": ["Squeezing the shoulder blades too much, so the back does it all.", "Using momentum from the torso."],
+    "risks": ["Lower back strain if you round while hinged; a chest-supported bench helps."],
+    "variations": [
+      ["Face Pull", "Face Pull works the rear delts with a cable and adds rotator cuff work."]
+    ]
+  },
+  {
+    "name": "Face Pull", "difficulty": "beginner",
+    "primary": ["rear_delts"], "secondary": ["upper_back", "traps"], "equipment": ["cable"],
+    "how_to": "With a rope at face height, pull it toward your forehead, splitting the ends apart and finishing with your hands beside your ears.",
+    "tips": ["Pull the rope apart as you pull back.", "Finish with your knuckles pointing back, like a double-biceps pose."],
+    "mistakes": ["Going heavy and leaning back.", "Pulling to the chest, which turns it into a row."],
+    "risks": ["Low; good for shoulder health."],
+    "variations": []
+  },
+  {
+    "name": "Shrug", "difficulty": "beginner",
+    "primary": ["traps"], "secondary": ["forearms"], "equipment": ["dumbbell"],
+    "how_to": "Standing with a heavy dumbbell in each hand, lift your shoulders straight up toward your ears, pause, then lower.",
+    "tips": ["Move straight up and down, no rolling.", "Pause briefly at the top."],
+    "mistakes": ["Rolling the shoulders in circles.", "Bending the elbows to help."],
+    "risks": ["Neck strain from jerking heavy weights."],
+    "variations": []
+  },
+  {
+    "name": "Tricep Pushdown", "difficulty": "beginner",
+    "primary": ["triceps"], "secondary": [], "equipment": ["cable"],
+    "how_to": "Facing a high pulley, push the bar or rope down until your arms are straight, keeping your elbows pinned at your sides.",
+    "tips": ["Keep the elbows fixed by your sides.", "Pause with the arms straight at the bottom."],
+    "mistakes": ["Leaning over the bar to push with bodyweight.", "Letting the elbows drift forward."],
+    "risks": ["Elbow irritation from heavy, jerky reps."],
+    "variations": [
+      ["Overhead Tricep Extension", "Overhead Tricep Extension stretches the long head of the triceps more."],
+      ["Skull Crusher", "Skull Crusher is a lying free-weight alternative."]
+    ]
+  },
+  {
+    "name": "Overhead Tricep Extension", "difficulty": "beginner",
+    "primary": ["triceps"], "secondary": [], "equipment": ["cable"],
+    "how_to": "Facing away from a pulley with a rope held behind your head, straighten your arms overhead, then bend them back.",
+    "tips": ["Keep the elbows pointing forward, close to your head.", "Get a full stretch behind your head."],
+    "mistakes": ["Flaring the elbows wide.", "Arching the lower back."],
+    "risks": ["Elbow strain in the stretched position if too heavy."],
+    "variations": [
+      ["Skull Crusher", "Skull Crusher works the triceps lying down, with an EZ bar."]
+    ]
+  },
+  {
+    "name": "Skull Crusher", "difficulty": "intermediate",
+    "primary": ["triceps"], "secondary": [], "equipment": ["ez_bar", "bench"],
+    "how_to": "Lying on a bench, bend your elbows to lower the bar toward your forehead, then straighten your arms back up.",
+    "tips": ["Lower the bar to just behind your head for a bigger stretch.", "Keep the upper arms still and slightly angled back."],
+    "mistakes": ["Letting the elbows flare out.", "Turning it into a press by moving the upper arms."],
+    "risks": ["Elbow strain; warm up well.", "Control the bar: it's lowered toward your head."],
+    "variations": []
+  },
+  {
+    "name": "Deadlift", "difficulty": "advanced",
+    "primary": ["glutes", "hamstrings", "lower_back"], "secondary": ["quads", "upper_back", "traps", "forearms"], "equipment": ["barbell"],
+    "how_to": "With the bar over your mid-foot, grip it, brace, and stand up by pushing the floor away, keeping the bar against your legs.",
+    "tips": ["Start with the bar over the middle of your feet.", "Brace your abs and pull the slack out of the bar before lifting.", "Keep the bar close: drag it up your shins and thighs."],
+    "mistakes": ["Rounding the lower back.", "Jerking the bar off the floor.", "Leaning back too far at the top."],
+    "risks": ["Lower back injury from rounding under load; build up weight gradually.", "Torn calluses or a strained grip with heavy weights."],
+    "variations": [
+      ["Romanian Deadlift", "Romanian Deadlift starts from the top and keeps the knees softer, hitting the hamstrings harder."],
+      ["Sumo Deadlift", "Sumo Deadlift uses a wide stance, bringing in the quads and adductors and easing the lower back."],
+      ["Trap Bar Deadlift", "Trap Bar Deadlift puts the weight at your sides, so it's more upright and easier on the back."]
+    ]
+  },
+  {
+    "name": "Romanian Deadlift", "difficulty": "intermediate",
+    "primary": ["hamstrings", "glutes"], "secondary": ["lower_back", "forearms"], "equipment": ["barbell"],
+    "how_to": "Standing with the bar, push your hips back and lower it down your legs until you feel a hamstring stretch, then stand back up.",
+    "tips": ["Push the hips back, keeping a slight knee bend.", "Keep the bar touching your legs.", "Stop when your hips stop moving back, usually around mid-shin."],
+    "mistakes": ["Rounding the back to reach lower.", "Bending the knees so it becomes a squat."],
+    "risks": ["Lower back strain from rounding; hamstring strain from going too heavy too soon."],
+    "variations": [
+      ["Good Morning", "Good Morning works the same hinge with the bar on your back."],
+      ["Leg Curl", "Leg Curl isolates the hamstrings at the knee instead of the hip."]
+    ]
+  },
+  {
+    "name": "Sumo Deadlift", "difficulty": "advanced",
+    "primary": ["glutes", "quads", "adductors"], "secondary": ["hamstrings", "lower_back", "upper_back"], "equipment": ["barbell"],
+    "how_to": "With a wide stance and toes out, grip the bar inside your knees and stand up, pushing your knees out as you go.",
+    "tips": ["Push your knees out over your toes.", "Keep your chest up and hips close to the bar.", "Wedge into position before you pull."],
+    "mistakes": ["Hips shooting up first.", "Knees caving in."],
+    "risks": ["Hip and groin strain if the stance is wider than your mobility allows."],
+    "variations": []
+  },
+  {
+    "name": "Trap Bar Deadlift", "difficulty": "beginner",
+    "primary": ["quads", "glutes"], "secondary": ["hamstrings", "lower_back", "traps", "forearms"], "equipment": ["trap_bar"],
+    "how_to": "Standing inside the hex bar, grip the handles, brace, and stand up tall, then lower it back down.",
+    "tips": ["Start with hips higher than a squat but lower than a deadlift.", "Push the floor away with your legs."],
+    "mistakes": ["Rounding the back at the bottom.", "Letting the bar tilt forward or back."],
+    "risks": ["Lower than a barbell deadlift, a good way to learn to lift from the floor."],
+    "variations": []
+  },
+  {
+    "name": "Good Morning", "difficulty": "advanced",
+    "primary": ["hamstrings", "lower_back"], "secondary": ["glutes"], "equipment": ["barbell"],
+    "how_to": "With the bar on your upper back, push your hips back and bend forward with a flat back until you feel a hamstring stretch, then stand up.",
+    "tips": ["Use light weight: this is about control.", "Keep a soft knee bend and a neutral spine."],
+    "mistakes": ["Rounding the back.", "Bending too far forward for your flexibility."],
+    "risks": ["Lower back strain; build up slowly."],
+    "variations": []
+  },
+  {
+    "name": "Barbell Row", "difficulty": "intermediate",
+    "primary": ["lats", "upper_back"], "secondary": ["rear_delts", "biceps", "lower_back"], "equipment": ["barbell"],
+    "how_to": "Hinged forward with a flat back, pull the bar to your lower ribs, then lower it until your arms are straight.",
+    "tips": ["Hinge to about 45 degrees or lower and hold that angle.", "Pull with the elbows, squeezing the shoulder blades."],
+    "mistakes": ["Standing up more each rep to swing the weight.", "Rounding the lower back."],
+    "risks": ["Lower back strain from holding the hinge with a rounded back."],
+    "variations": [
+      ["Dumbbell Row", "Dumbbell Row supports one hand on a bench, taking load off the lower back."],
+      ["Seated Cable Row", "Seated Cable Row is seated and supported, so the lower back works less."],
+      ["T-Bar Row", "T-Bar Row uses a close grip with a chest-friendly angle and is easier to load heavy."]
+    ]
+  },
+  {
+    "name": "Dumbbell Row", "difficulty": "beginner",
+    "primary": ["lats", "upper_back"], "secondary": ["rear_delts", "biceps"], "equipment": ["dumbbell", "bench"],
+    "how_to": "With one knee and hand on a bench, pull the dumbbell up toward your hip, then lower it until your arm is straight.",
+    "tips": ["Pull toward your hip, not your armpit, for more lats.", "Keep your back flat and shoulders square."],
+    "mistakes": ["Twisting the torso to heave the weight.", "Cutting the stretch short at the bottom."],
+    "risks": ["Low; the bench supports the back."],
+    "variations": []
+  },
+  {
+    "name": "Seated Cable Row", "difficulty": "beginner",
+    "primary": ["upper_back", "lats"], "secondary": ["rear_delts", "biceps"], "equipment": ["cable"],
+    "how_to": "Sitting with feet on the platform, pull the handle to your stomach, squeezing your shoulder blades, then let your arms stretch forward.",
+    "tips": ["Sit tall and keep the torso still.", "A wide bar works the upper back more; a close handle works the lats more."],
+    "mistakes": ["Rocking back and forth to move the weight.", "Shrugging the shoulders up."],
+    "risks": ["Lower back strain from swinging."],
+    "variations": []
+  },
+  {
+    "name": "T-Bar Row", "difficulty": "intermediate",
+    "primary": ["upper_back", "lats"], "secondary": ["rear_delts", "biceps", "lower_back"], "equipment": ["barbell", "plate"],
+    "how_to": "Straddling a barbell anchored at one end, hinge forward and row the loaded end toward your chest with a close-grip handle.",
+    "tips": ["Keep your chest up and back flat.", "Pull the weight toward your upper stomach."],
+    "mistakes": ["Standing too upright.", "Using a jerky hip swing."],
+    "risks": ["Lower back strain if you round."],
+    "variations": []
+  },
+  {
+    "name": "Pull-up", "difficulty": "intermediate",
+    "primary": ["lats"], "secondary": ["biceps", "upper_back", "forearms"], "equipment": ["pull_up_bar"],
+    "how_to": "Hanging from a bar with palms facing away, pull yourself up until your chin clears it, then lower to straight arms.",
+    "tips": ["Start each rep from a full hang.", "Pull your elbows down toward your back pockets.", "Use a band or an assisted machine to build up to full reps."],
+    "mistakes": ["Kicking or swinging.", "Doing half reps without straightening the arms."],
+    "risks": ["Elbow and shoulder strain from dropping into the bottom too fast."],
+    "variations": [
+      ["Chin-up", "Chin-up turns the palms toward you, bringing in more biceps."],
+      ["Neutral-Grip Pull-up", "Neutral-Grip Pull-up uses parallel handles, which many people find easier on the shoulders."],
+      ["Lat Pulldown", "Lat Pulldown is the same pull on a machine, so you can pick the weight."]
+    ]
+  },
+  {
+    "name": "Chin-up", "difficulty": "intermediate",
+    "primary": ["lats", "biceps"], "secondary": ["upper_back", "forearms"], "equipment": ["pull_up_bar"],
+    "how_to": "Hanging with palms facing you, about shoulder width apart, pull yourself up until your chin clears the bar.",
+    "tips": ["Hands about shoulder width.", "Lower all the way to straight arms."],
+    "mistakes": ["Swinging to get up.", "Stopping short of a full hang."],
+    "risks": ["Elbow strain if done too often or with jerky reps."],
+    "variations": [
+      ["Neutral-Grip Pull-up", "Neutral-Grip Pull-up sits between a pull-up and a chin-up."]
+    ]
+  },
+  {
+    "name": "Neutral-Grip Pull-up", "difficulty": "intermediate",
+    "primary": ["lats"], "secondary": ["biceps", "upper_back", "forearms"], "equipment": ["pull_up_bar"],
+    "how_to": "Hanging from parallel handles with palms facing each other, pull yourself up until your chin clears the handles.",
+    "tips": ["Lead with the chest.", "Control the way down."],
+    "mistakes": ["Swinging.", "Half reps."],
+    "risks": ["Usually the easiest grip on the shoulders and elbows."],
+    "variations": []
+  },
+  {
+    "name": "Lat Pulldown", "difficulty": "beginner",
+    "primary": ["lats"], "secondary": ["biceps", "upper_back"], "equipment": ["cable"],
+    "how_to": "Seated with your thighs under the pads, pull the bar down to your upper chest, then let it rise until your arms are straight.",
+    "tips": ["Lean back only slightly.", "Pull the elbows down and back.", "Let the bar go all the way up for a full stretch."],
+    "mistakes": ["Pulling the bar behind the neck.", "Leaning far back and rowing it."],
+    "risks": ["Shoulder strain from behind-the-neck pulls; keep the bar in front."],
+    "variations": [
+      ["Close-Grip Lat Pulldown", "Close-Grip Lat Pulldown uses a narrow handle for a longer range and more lower lats."],
+      ["Straight-Arm Pulldown", "Straight-Arm Pulldown takes the biceps out to isolate the lats."]
+    ]
+  },
+  {
+    "name": "Close-Grip Lat Pulldown", "difficulty": "beginner",
+    "primary": ["lats"], "secondary": ["biceps", "upper_back"], "equipment": ["cable"],
+    "how_to": "With a close-grip V handle, pull down to your upper chest, keeping your chest up, then return to straight arms.",
+    "tips": ["Drive the elbows down to your sides.", "Keep a small lean back."],
+    "mistakes": ["Rocking the torso to move the weight."],
+    "risks": ["Low."],
+    "variations": []
+  },
+  {
+    "name": "Straight-Arm Pulldown", "difficulty": "beginner",
+    "primary": ["lats"], "secondary": ["triceps"], "equipment": ["cable"],
+    "how_to": "Standing at a high pulley with arms nearly straight, sweep the bar or rope down to your thighs, then let it rise.",
+    "tips": ["Hinge forward slightly and keep the arms straight.", "Think about pulling with your armpits."],
+    "mistakes": ["Bending the elbows so it becomes a pushdown."],
+    "risks": ["Low."],
+    "variations": []
+  },
+  {
+    "name": "Inverted Row", "difficulty": "beginner",
+    "primary": ["upper_back", "lats"], "secondary": ["biceps", "rear_delts", "abs"], "equipment": ["barbell", "bodyweight"],
+    "how_to": "Hanging under a bar set at waist height with your body straight, pull your chest up to the bar, then lower.",
+    "tips": ["Keep your body straight like a plank.", "Bend your knees to make it easier; raise your feet to make it harder."],
+    "mistakes": ["Hips sagging.", "Not touching the chest to the bar."],
+    "risks": ["Low; a good step toward pull-ups."],
+    "variations": [
+      ["Pull-up", "Pull-up is the harder vertical version."]
+    ]
+  },
+  {
+    "name": "Back Extension", "difficulty": "beginner",
+    "primary": ["lower_back", "glutes"], "secondary": ["hamstrings"], "equipment": ["bench"],
+    "how_to": "On a back extension bench with your hips on the pad, lower your upper body forward, then raise it until it's in line with your legs.",
+    "tips": ["Stop when your body is straight: don't arch past it.", "Hold a plate to your chest to add weight."],
+    "mistakes": ["Hyperextending at the top.", "Swinging fast."],
+    "risks": ["Lower back strain from arching too far."],
+    "variations": []
+  },
+  {
+    "name": "Bicep Curl", "difficulty": "beginner",
+    "primary": ["biceps"], "secondary": ["forearms"], "equipment": ["dumbbell"],
+    "how_to": "Standing with a dumbbell in each hand, palms forward, curl them up toward your shoulders, then lower them slowly.",
+    "tips": ["Keep your elbows by your sides.", "Lower slowly: the way down builds muscle too."],
+    "mistakes": ["Swinging the body to lift the weight.", "Moving the elbows forward."],
+    "risks": ["Elbow or biceps-tendon strain from heavy, swinging reps."],
+    "variations": [
+      ["Barbell Curl", "Barbell Curl lets you lift heavier with both arms together."],
+      ["Hammer Curl", "Hammer Curl turns the palms in, working the brachialis and forearms more."],
+      ["Incline Dumbbell Curl", "Incline Dumbbell Curl puts the arms behind you for a bigger biceps stretch."],
+      ["Preacher Curl", "Preacher Curl braces the arms on a pad, so you can't swing."],
+      ["Cable Curl", "Cable Curl keeps tension on the biceps through the whole rep."]
+    ]
+  },
+  {
+    "name": "Barbell Curl", "difficulty": "beginner",
+    "primary": ["biceps"], "secondary": ["forearms"], "equipment": ["barbell"],
+    "how_to": "Standing with an underhand grip at shoulder width, curl the bar to your shoulders, then lower it slowly.",
+    "tips": ["An EZ bar is kinder to the wrists.", "Keep the elbows still."],
+    "mistakes": ["Leaning back to swing the bar up."],
+    "risks": ["Wrist strain with a straight bar; use an EZ bar if it hurts."],
+    "variations": [
+      ["Reverse Curl", "Reverse Curl uses an overhand grip to work the forearms and brachialis."]
+    ]
+  },
+  {
+    "name": "Hammer Curl", "difficulty": "beginner",
+    "primary": ["biceps", "forearms"], "secondary": [], "equipment": ["dumbbell"],
+    "how_to": "Holding dumbbells with palms facing each other, curl them up toward your shoulders, then lower.",
+    "tips": ["Keep the thumbs up the whole time.", "Curl one arm at a time if you start swinging."],
+    "mistakes": ["Swinging.", "Rushing the lowering."],
+    "risks": ["Low."],
+    "variations": []
+  },
+  {
+    "name": "Incline Dumbbell Curl", "difficulty": "intermediate",
+    "primary": ["biceps"], "secondary": ["forearms"], "equipment": ["dumbbell", "bench"],
+    "how_to": "Sitting back on an inclined bench with arms hanging straight down, curl the dumbbells up without moving your upper arms.",
+    "tips": ["Let the arms hang straight for a full stretch.", "Use lighter weights than standing curls."],
+    "mistakes": ["Bringing the elbows forward to make it easier."],
+    "risks": ["Biceps-tendon strain from heavy weight in the stretch."],
+    "variations": []
+  },
+  {
+    "name": "Preacher Curl", "difficulty": "beginner",
+    "primary": ["biceps"], "secondary": ["forearms"], "equipment": ["ez_bar", "bench"],
+    "how_to": "With your upper arms resting on a preacher pad, curl the bar up, then lower it until your arms are almost straight.",
+    "tips": ["Keep your armpits snug against the top of the pad.", "Control the bottom of each rep."],
+    "mistakes": ["Dropping into the bottom.", "Lifting the elbows off the pad."],
+    "risks": ["Biceps-tendon strain if you drop fast into a locked-out bottom."],
+    "variations": []
+  },
+  {
+    "name": "Cable Curl", "difficulty": "beginner",
+    "primary": ["biceps"], "secondary": ["forearms"], "equipment": ["cable"],
+    "how_to": "Facing a low pulley with a straight or EZ bar, curl it up to your shoulders, then lower with control.",
+    "tips": ["Stand close enough that the cable pulls straight up.", "Keep the elbows pinned."],
+    "mistakes": ["Leaning back."],
+    "risks": ["Low."],
+    "variations": []
+  },
+  {
+    "name": "Reverse Curl", "difficulty": "beginner",
+    "primary": ["forearms"], "secondary": ["biceps"], "equipment": ["ez_bar"],
+    "how_to": "Holding the bar with an overhand grip, curl it up to your shoulders, then lower it slowly.",
+    "tips": ["Use much less weight than a normal curl.", "Keep the wrists straight."],
+    "mistakes": ["Letting the wrists bend back."],
+    "risks": ["Wrist and elbow strain if too heavy."],
+    "variations": []
+  },
+  {
+    "name": "Back Squat", "difficulty": "intermediate",
+    "primary": ["quads", "glutes"], "secondary": ["adductors", "hamstrings", "lower_back", "abs"], "equipment": ["barbell"],
+    "how_to": "With the bar across your upper back, sit down between your hips until your thighs are at least parallel, then stand back up.",
+    "tips": ["Brace your abs hard before each rep.", "Push your knees out in line with your toes.", "Keep your weight over the middle of your feet."],
+    "mistakes": ["Knees caving in on the way up.", "Heels lifting off the floor.", "Cutting depth short."],
+    "risks": ["Lower back strain from losing your brace.", "Squat inside a rack with the safety bars set."],
+    "variations": [
+      ["Front Squat", "Front Squat holds the bar in front, keeping you upright and working the quads more."],
+      ["Goblet Squat", "Goblet Squat uses a dumbbell at your chest and is the easiest way to learn the movement."],
+      ["Hack Squat", "Hack Squat is a machine squat that targets the quads with less balance needed."],
+      ["Leg Press", "Leg Press works the same muscles without loading your back."]
+    ]
+  },
+  {
+    "name": "Front Squat", "difficulty": "advanced",
+    "primary": ["quads"], "secondary": ["glutes", "upper_back", "abs"], "equipment": ["barbell"],
+    "how_to": "With the bar resting on the front of your shoulders and elbows high, squat down with an upright torso, then stand back up.",
+    "tips": ["Keep the elbows up so the bar doesn't roll forward.", "A loose fingertip grip is fine: the shoulders hold the bar."],
+    "mistakes": ["Elbows dropping, which tips you forward.", "Gripping the bar tightly with the whole hand."],
+    "risks": ["Wrist strain from the rack position; crossed arms or straps can help."],
+    "variations": [
+      ["Goblet Squat", "Goblet Squat is a lighter front-loaded squat with a dumbbell."]
+    ]
+  },
+  {
+    "name": "Goblet Squat", "difficulty": "beginner",
+    "primary": ["quads", "glutes"], "secondary": ["adductors", "abs"], "equipment": ["dumbbell"],
+    "how_to": "Holding a dumbbell upright against your chest, squat down between your knees, then stand back up.",
+    "tips": ["Use the elbows to nudge your knees out at the bottom.", "Keep your chest up."],
+    "mistakes": ["Letting the heels lift.", "Rounding forward."],
+    "risks": ["Low; a good way to learn squatting."],
+    "variations": []
+  },
+  {
+    "name": "Hack Squat", "difficulty": "beginner",
+    "primary": ["quads"], "secondary": ["glutes"], "equipment": ["machine"],
+    "how_to": "With your back on the pad and shoulders under the supports, lower until your thighs are parallel or deeper, then push back up.",
+    "tips": ["Feet lower on the platform work the quads more.", "Keep your back flat on the pad."],
+    "mistakes": ["Locking the knees hard at the top.", "Cutting depth short."],
+    "risks": ["Knee discomfort with very deep reps under heavy load."],
+    "variations": []
+  },
+  {
+    "name": "Leg Press", "difficulty": "beginner",
+    "primary": ["quads", "glutes"], "secondary": ["hamstrings", "adductors"], "equipment": ["machine"],
+    "how_to": "Seated in the machine with feet on the platform, lower it toward your chest until your knees are bent about 90 degrees, then press back.",
+    "tips": ["Feet higher on the platform work the glutes and hamstrings more; lower works the quads.", "Keep your lower back on the pad."],
+    "mistakes": ["Lowering so far that your hips curl off the seat.", "Snapping the knees straight at the top."],
+    "risks": ["Lower back strain if the hips lift off the pad."],
+    "variations": []
+  },
+  {
+    "name": "Bulgarian Split Squat", "difficulty": "intermediate",
+    "primary": ["quads", "glutes"], "secondary": ["adductors", "hamstrings"], "equipment": ["dumbbell", "bench"],
+    "how_to": "With your back foot on a bench behind you, lower your back knee toward the floor, then push up through the front foot.",
+    "tips": ["Lean forward slightly for more glutes; stay upright for more quads.", "Find a stance where the front heel stays down."],
+    "mistakes": ["Standing too close to the bench.", "Pushing off the back foot."],
+    "risks": ["Balance: start with bodyweight before adding dumbbells."],
+    "variations": [
+      ["Walking Lunge", "Walking Lunge adds stepping, so balance and glutes work harder."],
+      ["Reverse Lunge", "Reverse Lunge steps back, which is easier on the knees."],
+      ["Step-up", "Step-up works one leg at a time onto a box."]
+    ]
+  },
+  {
+    "name": "Walking Lunge", "difficulty": "beginner",
+    "primary": ["quads", "glutes"], "secondary": ["hamstrings", "adductors"], "equipment": ["dumbbell"],
+    "how_to": "Holding dumbbells, step forward and lower your back knee toward the floor, then step through into the next lunge.",
+    "tips": ["Take steps long enough that your front shin stays fairly upright.", "Keep your torso tall."],
+    "mistakes": ["Short, choppy steps.", "Front knee caving in."],
+    "risks": ["Knee discomfort if the front knee drifts inward."],
+    "variations": []
+  },
+  {
+    "name": "Reverse Lunge", "difficulty": "beginner",
+    "primary": ["quads", "glutes"], "secondary": ["hamstrings"], "equipment": ["dumbbell"],
+    "how_to": "Holding dumbbells, step one foot back and lower that knee toward the floor, then push through the front foot to stand.",
+    "tips": ["Push through the front heel.", "Keep most of your weight on the front leg."],
+    "mistakes": ["Pushing off the back foot."],
+    "risks": ["Low; easier on the knees than forward lunges."],
+    "variations": []
+  },
+  {
+    "name": "Step-up", "difficulty": "beginner",
+    "primary": ["quads", "glutes"], "secondary": ["hamstrings"], "equipment": ["dumbbell", "bench"],
+    "how_to": "Holding dumbbells, step one foot onto a box or bench and stand up on it, then step back down.",
+    "tips": ["Drive through the top foot without pushing off the bottom one.", "Use a box about knee height."],
+    "mistakes": ["Bouncing off the back foot."],
+    "risks": ["Tripping on a box that's too high or unstable."],
+    "variations": []
+  },
+  {
+    "name": "Leg Extension", "difficulty": "beginner",
+    "primary": ["quads"], "secondary": [], "equipment": ["machine"],
+    "how_to": "Seated with the pad above your ankles, straighten your legs fully, then lower them with control.",
+    "tips": ["Line your knee up with the machine's pivot.", "Pause at the top."],
+    "mistakes": ["Kicking the weight up with momentum."],
+    "risks": ["Knee irritation for some people; go lighter or shorten the range if it hurts."],
+    "variations": []
+  },
+  {
+    "name": "Leg Curl", "difficulty": "beginner",
+    "primary": ["hamstrings"], "secondary": ["calves"], "equipment": ["machine"],
+    "how_to": "Lying face down with the pad behind your ankles, curl your heels toward your glutes, then lower slowly.",
+    "tips": ["Keep your hips pressed into the pad.", "Lower slowly."],
+    "mistakes": ["Lifting the hips to cheat the weight up."],
+    "risks": ["Hamstring cramp or strain if jerked."],
+    "variations": [
+      ["Seated Leg Curl", "Seated Leg Curl works the hamstrings in a stretched hip position, often more effective for growth."]
+    ]
+  },
+  {
+    "name": "Seated Leg Curl", "difficulty": "beginner",
+    "primary": ["hamstrings"], "secondary": ["calves"], "equipment": ["machine"],
+    "how_to": "Seated with the pad behind your ankles and the thigh pad locked down, curl your heels under the seat, then return slowly.",
+    "tips": ["Lean forward slightly for a bigger stretch.", "Lock the thigh pad snugly."],
+    "mistakes": ["Rushing the way back up."],
+    "risks": ["Low."],
+    "variations": []
+  },
+  {
+    "name": "Hip Thrust", "difficulty": "intermediate",
+    "primary": ["glutes"], "secondary": ["hamstrings", "quads"], "equipment": ["barbell", "bench"],
+    "how_to": "With your upper back on a bench and a padded bar across your hips, drive your hips up until your body is flat, then lower.",
+    "tips": ["Tuck your chin and look forward, not at the ceiling.", "Squeeze the glutes hard at the top.", "Shins vertical at the top."],
+    "mistakes": ["Arching the lower back instead of extending the hips.", "Feet too far out, which shifts work to the hamstrings."],
+    "risks": ["Hip bruising without a pad on the bar."],
+    "variations": [
+      ["Glute Bridge", "Glute Bridge is done from the floor with a shorter range, a good place to start."]
+    ]
+  },
+  {
+    "name": "Glute Bridge", "difficulty": "beginner",
+    "primary": ["glutes"], "secondary": ["hamstrings"], "equipment": ["bodyweight"],
+    "how_to": "Lying on your back with knees bent and feet flat, push your hips up until your body is straight from knees to shoulders, then lower.",
+    "tips": ["Push through your heels.", "Add a dumbbell or barbell across your hips to progress."],
+    "mistakes": ["Arching the lower back at the top."],
+    "risks": ["Low."],
+    "variations": []
+  },
+  {
+    "name": "Hip Adduction", "difficulty": "beginner",
+    "primary": ["adductors"], "secondary": [], "equipment": ["machine"],
+    "how_to": "Seated in the machine with pads inside your knees, squeeze your legs together, then let them open slowly.",
+    "tips": ["Control the opening part.", "Sit tall."],
+    "mistakes": ["Letting the weight snap your legs open."],
+    "risks": ["Groin strain if you go too wide or too heavy."],
+    "variations": []
+  },
+  {
+    "name": "Calf Raise", "difficulty": "beginner",
+    "primary": ["calves"], "secondary": [], "equipment": ["machine"],
+    "how_to": "Standing with the balls of your feet on the edge of a platform, lower your heels for a stretch, then rise up onto your toes.",
+    "tips": ["Pause at the bottom stretch and the top.", "Go slowly: calves respond to a full range."],
+    "mistakes": ["Bouncing quick half reps."],
+    "risks": ["Achilles strain from bouncing heavy weight."],
+    "variations": [
+      ["Seated Calf Raise", "Seated Calf Raise bends the knees, which targets the deeper soleus muscle."]
+    ]
+  },
+  {
+    "name": "Seated Calf Raise", "difficulty": "beginner",
+    "primary": ["calves"], "secondary": [], "equipment": ["machine"],
+    "how_to": "Seated with the pad on your knees and the balls of your feet on the platform, lower your heels, then push up onto your toes.",
+    "tips": ["Full stretch at the bottom, full squeeze at the top."],
+    "mistakes": ["Bouncing."],
+    "risks": ["Low."],
+    "variations": []
+  },
+  {
+    "name": "Plank", "difficulty": "beginner",
+    "primary": ["abs"], "secondary": ["obliques", "front_delts"], "equipment": ["bodyweight"],
+    "how_to": "Hold a straight line from head to heels, resting on your forearms and toes.",
+    "tips": ["Squeeze your glutes and pull your ribs down.", "Better to hold a hard 30 seconds than a sloppy 2 minutes."],
+    "mistakes": ["Hips sagging or rising up.", "Holding your breath."],
+    "risks": ["Lower back discomfort if the hips sag."],
+    "variations": [
+      ["Side Plank", "Side Plank works the obliques more."],
+      ["Dead Bug", "Dead Bug trains the same bracing lying on your back, with arm and leg movement."]
+    ]
+  },
+  {
+    "name": "Side Plank", "difficulty": "beginner",
+    "primary": ["obliques"], "secondary": ["abs", "glutes"], "equipment": ["bodyweight"],
+    "how_to": "Lying on your side, prop yourself up on one forearm and lift your hips so your body forms a straight line.",
+    "tips": ["Stack your feet, or stagger them for balance.", "Keep your hips pushed forward."],
+    "mistakes": ["Hips dropping toward the floor."],
+    "risks": ["Shoulder discomfort; keep your elbow directly under your shoulder."],
+    "variations": []
+  },
+  {
+    "name": "Dead Bug", "difficulty": "beginner",
+    "primary": ["abs"], "secondary": ["hip_flexors"], "equipment": ["bodyweight"],
+    "how_to": "Lying on your back with arms and knees up, slowly lower the opposite arm and leg toward the floor while keeping your lower back down.",
+    "tips": ["Press your lower back into the floor the whole time.", "Breathe out as you extend."],
+    "mistakes": ["Letting the lower back arch.", "Moving too fast."],
+    "risks": ["Low."],
+    "variations": []
+  },
+  {
+    "name": "Hanging Leg Raise", "difficulty": "advanced",
+    "primary": ["abs", "hip_flexors"], "secondary": ["obliques", "forearms"], "equipment": ["pull_up_bar"],
+    "how_to": "Hanging from a bar, raise your straight legs up to at least hip height, curling your pelvis up, then lower them slowly.",
+    "tips": ["Curl your pelvis up at the top, so the abs do the work, not just the hip flexors.", "Stop the swing before each rep."],
+    "mistakes": ["Swinging the legs up with momentum.", "Only lifting the legs without tilting the pelvis."],
+    "risks": ["Lower back strain from swinging."],
+    "variations": [
+      ["Hanging Knee Raise", "Hanging Knee Raise bends the knees, making it easier."],
+      ["Cable Crunch", "Cable Crunch works the abs with adjustable weight."]
+    ]
+  },
+  {
+    "name": "Hanging Knee Raise", "difficulty": "beginner",
+    "primary": ["abs", "hip_flexors"], "secondary": ["forearms"], "equipment": ["pull_up_bar"],
+    "how_to": "Hanging from a bar, bring your knees up toward your chest, then lower them slowly.",
+    "tips": ["Curl your hips up at the top.", "Use arm straps if your grip gives out first."],
+    "mistakes": ["Swinging."],
+    "risks": ["Low."],
+    "variations": []
+  },
+  {
+    "name": "Cable Crunch", "difficulty": "beginner",
+    "primary": ["abs"], "secondary": ["obliques"], "equipment": ["cable"],
+    "how_to": "Kneeling below a high pulley with a rope by your head, crunch down by curling your spine, bringing your elbows toward your knees.",
+    "tips": ["Curl your spine: don't just bend at the hips.", "Keep the hips still."],
+    "mistakes": ["Sitting back with the hips to move the weight."],
+    "risks": ["Low with controlled reps."],
+    "variations": []
+  },
+  {
+    "name": "Ab Wheel Rollout", "difficulty": "advanced",
+    "primary": ["abs"], "secondary": ["lats", "obliques"], "equipment": ["bodyweight"],
+    "how_to": "Kneeling with hands on an ab wheel, roll it forward as far as you can without your lower back sagging, then roll back.",
+    "tips": ["Start with short rollouts and go further as you get stronger.", "Keep the ribs down and back slightly rounded."],
+    "mistakes": ["Letting the hips sag and the lower back arch."],
+    "risks": ["Lower back strain from going further than you can control."],
+    "variations": []
+  },
+  {
+    "name": "Pallof Press", "difficulty": "beginner",
+    "primary": ["obliques", "abs"], "secondary": [], "equipment": ["cable"],
+    "how_to": "Standing side-on to a cable at chest height, hold the handle at your chest and press it straight out, resisting the pull to twist.",
+    "tips": ["Stand far enough away that the cable pulls hard.", "Hold each press for a second or two."],
+    "mistakes": ["Letting the torso rotate toward the stack."],
+    "risks": ["Low."],
+    "variations": []
+  },
+  {
+    "name": "Russian Twist", "difficulty": "beginner",
+    "primary": ["obliques"], "secondary": ["abs", "hip_flexors"], "equipment": ["bodyweight"],
+    "how_to": "Sitting leaning back with knees bent, rotate your torso side to side, touching your hands or a weight beside each hip.",
+    "tips": ["Rotate your chest, not just your arms.", "Keep the back long."],
+    "mistakes": ["Rounding the back.", "Moving only the arms."],
+    "risks": ["Lower back discomfort with fast, heavy twisting."],
+    "variations": []
+  },
+  {
+    "name": "Kettlebell Swing", "difficulty": "intermediate",
+    "primary": ["glutes", "hamstrings"], "secondary": ["lower_back", "abs", "front_delts", "forearms"], "equipment": ["kettlebell"],
+    "how_to": "Hike the kettlebell back between your legs, then snap your hips forward to swing it to chest height, letting it fall back into the next rep.",
+    "tips": ["It's a hip hinge, not a squat: the hips drive it, the arms just guide it.", "Stand tall and squeeze your glutes at the top."],
+    "mistakes": ["Lifting with the arms.", "Squatting down instead of hinging."],
+    "risks": ["Lower back strain from rounding or lifting with the back."],
+    "variations": [
+      ["Romanian Deadlift", "Romanian Deadlift trains the same hip hinge slowly and heavier."]
+    ]
+  },
+  {
+    "name": "Farmer's Carry", "difficulty": "beginner",
+    "primary": ["forearms", "traps"], "secondary": ["abs", "obliques", "upper_back"], "equipment": ["dumbbell"],
+    "how_to": "Holding a heavy dumbbell in each hand, walk with an upright posture for a set distance or time.",
+    "tips": ["Stand tall with shoulders back.", "Take short, quick steps."],
+    "mistakes": ["Leaning to one side or slumping forward."],
+    "risks": ["Dropping weights on your feet when your grip fails; set them down before that."],
+    "variations": []
+  },
+  {
+    "name": "Treadmill Run", "kind": "cardio", "difficulty": "beginner",
+    "primary": ["quads", "calves"], "secondary": ["hamstrings", "glutes"], "equipment": ["cardio_machine"],
+    "how_to": "Run on the treadmill at a steady pace you can keep for the whole session.",
+    "tips": ["Set a 1% incline to feel more like running outside.", "Mostly run at a pace where you could still talk."],
+    "mistakes": ["Holding the handrails.", "Long strides that land on your heel far in front of you."],
+    "risks": ["Shin and knee overuse; increase time or distance gradually."],
+    "variations": [
+      ["Incline Treadmill Walk", "Incline Treadmill Walk is lower impact and works the glutes and calves more."]
+    ]
+  },
+  {
+    "name": "Incline Treadmill Walk", "kind": "cardio", "difficulty": "beginner",
+    "primary": ["glutes", "calves"], "secondary": ["hamstrings", "quads"], "equipment": ["cardio_machine"],
+    "how_to": "Walk on a treadmill set to a steep incline at a brisk pace.",
+    "tips": ["Let go of the handrails: holding on takes away most of the work.", "Start around 8–10% incline and build up."],
+    "mistakes": ["Leaning back on the rails."],
+    "risks": ["Calf and Achilles tightness at first."],
+    "variations": [
+      ["Stair Climber", "Stair Climber is harder still, with more glute and quad work."]
+    ]
+  },
+  {
+    "name": "Rowing", "kind": "cardio", "difficulty": "beginner",
+    "primary": ["lats", "quads"], "secondary": ["upper_back", "glutes", "hamstrings", "biceps"], "equipment": ["cardio_machine"],
+    "how_to": "On the rowing machine, push with your legs, then lean back slightly and pull the handle to your lower ribs, and reverse.",
+    "tips": ["The order is legs, back, arms on the way back; arms, back, legs on the way forward.", "Most of the power comes from the legs."],
+    "mistakes": ["Pulling with the arms first.", "Setting the damper to 10: around 4–6 is enough."],
+    "risks": ["Lower back strain from rounding."],
+    "variations": [
+      ["Seated Cable Row", "Seated Cable Row is the strength version of the same pull."]
+    ]
+  },
+  {
+    "name": "Stationary Bike", "kind": "cardio", "difficulty": "beginner",
+    "primary": ["quads"], "secondary": ["glutes", "hamstrings", "calves"], "equipment": ["cardio_machine"],
+    "how_to": "Pedal at a steady cadence, adjusting resistance to set the effort.",
+    "tips": ["Set the seat so your knee is slightly bent at the bottom of the pedal stroke."],
+    "mistakes": ["Seat too low, which strains the knees."],
+    "risks": ["Low; easy on the joints."],
+    "variations": []
+  },
+  {
+    "name": "Elliptical", "kind": "cardio", "difficulty": "beginner",
+    "primary": ["quads", "glutes"], "secondary": ["hamstrings", "calves"], "equipment": ["cardio_machine"],
+    "how_to": "Stride on the elliptical with a smooth motion, using the handles to bring in the arms.",
+    "tips": ["Stand tall rather than leaning on the handles."],
+    "mistakes": ["Leaning heavily on the handles."],
+    "risks": ["Low; no impact."],
+    "variations": []
+  },
+  {
+    "name": "Stair Climber", "kind": "cardio", "difficulty": "intermediate",
+    "primary": ["glutes", "quads"], "secondary": ["calves", "hamstrings"], "equipment": ["cardio_machine"],
+    "how_to": "Climb the moving steps at a steady pace, standing upright.",
+    "tips": ["Keep a light touch on the rails, or none.", "Step through your whole foot."],
+    "mistakes": ["Hunching over and leaning on the rails."],
+    "risks": ["Knee discomfort for some; slow down if it hurts."],
+    "variations": []
+  }
+]
