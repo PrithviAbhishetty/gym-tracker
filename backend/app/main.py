@@ -14,7 +14,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="Gym Tracker API", lifespan=lifespan)
+app = FastAPI(title="GymBuddy API", lifespan=lifespan)
 
 # Allow the Vite dev server to call this API from the browser.
 app.add_middleware(

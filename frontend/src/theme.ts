@@ -30,6 +30,11 @@ export function useTheme() {
     // the parts the browser draws: scrollbars, date pickers, dropdowns.
     document.documentElement.dataset.theme = theme
     document.documentElement.style.colorScheme = theme
+    // The phone's status bar, to match the page.
+    document.querySelector<HTMLMetaElement>('meta[name=theme-color]')?.setAttribute(
+      'content',
+      theme === 'dark' ? '#090b10' : '#f6f7f9',
+    )
   }, [theme])
 
   function choose(next: ThemeChoice) {
