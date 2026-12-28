@@ -35,6 +35,17 @@ NEW_COLUMNS = [
     ("usersettings", "default_rest_seconds", "INTEGER NOT NULL DEFAULT 120"),
     # Older sets keep NULL: nobody knows when they were logged.
     ("workoutset", "logged_at", "DATETIME"),
+    # The exercise guide.
+    ("exercise", "difficulty", "VARCHAR"),
+    ("exercise", "primary_muscles", "JSON NOT NULL DEFAULT '[]'"),
+    ("exercise", "secondary_muscles", "JSON NOT NULL DEFAULT '[]'"),
+    ("exercise", "equipment_list", "JSON NOT NULL DEFAULT '[]'"),
+    ("exercise", "how_to", "VARCHAR"),
+    ("exercise", "form_tips", "JSON NOT NULL DEFAULT '[]'"),
+    ("exercise", "common_mistakes", "JSON NOT NULL DEFAULT '[]'"),
+    ("exercise", "injury_risks", "JSON NOT NULL DEFAULT '[]'"),
+    # Sync marks the library's own exercises as not custom.
+    ("exercise", "is_custom", "BOOLEAN NOT NULL DEFAULT 1"),
 ]
 
 
@@ -68,6 +79,11 @@ def create_db_and_tables() -> None:
 
     SQLModel.metadata.create_all(engine)
     add_missing_columns(engine)
+
+    from app.library import sync_library
+
+    with Session(engine) as session:
+        sync_library(session)
 
 
 def get_session():

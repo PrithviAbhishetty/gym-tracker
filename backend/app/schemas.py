@@ -11,7 +11,7 @@ from typing import Annotated
 from pydantic import AfterValidator, StringConstraints
 from sqlmodel import Field, SQLModel
 
-from app.models import BodySite, ExerciseKind
+from app.models import BodySite, Difficulty, Equipment, ExerciseKind, Muscle
 from app.units import WeightUnit
 
 
@@ -42,12 +42,31 @@ class Settings(SQLModel):
 class ExerciseCreate(SQLModel):
     name: Name
     kind: ExerciseKind = ExerciseKind.STRENGTH
-    muscle_group: str | None = None
-    equipment: str | None = None
+    difficulty: Difficulty | None = None
+    primary_muscles: list[Muscle] = []
+    secondary_muscles: list[Muscle] = []
+    equipment: list[Equipment] = []
 
 
 class ExerciseRead(ExerciseCreate):
+    """What lists show. The longer guide text is only in ExerciseDetail."""
+
     id: int
+    is_custom: bool
+
+
+class Variation(SQLModel):
+    exercise: ExerciseRead
+    note: str
+
+
+class ExerciseDetail(ExerciseRead):
+    how_to: str | None
+    form_tips: list[str]
+    common_mistakes: list[str]
+    injury_risks: list[str]
+    variations: list[Variation]
+    trained: bool  # any sets logged, so there's progress to show
 
 
 # --- Routines ---

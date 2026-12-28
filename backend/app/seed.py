@@ -13,12 +13,12 @@ from sqlmodel import Session, SQLModel, func, select
 
 from app import models  # noqa: F401  (registers tables before drop/create)
 from app.db import DATABASE_URL, engine
+from app.library import sync_library
 from app.models import (
     BodyMeasurement,
     BodySite,
     BodyWeight,
     Exercise,
-    ExerciseKind,
     Routine,
     RoutineExercise,
     UserSettings,
@@ -31,26 +31,6 @@ WEEKS = 12
 SKIPPED_WEEKS = {7}  # a week off (holiday)
 DELOAD_WEEKS = {10}  # lighter week: ~90% weight, one fewer set
 MISSED_SESSIONS = {(4, "Legs")}  # a single missed day
-
-# name, kind, muscle group, equipment
-EXERCISES = [
-    ("Bench Press", ExerciseKind.STRENGTH, "chest", "barbell"),
-    ("Overhead Press", ExerciseKind.STRENGTH, "shoulders", "barbell"),
-    ("Incline Dumbbell Press", ExerciseKind.STRENGTH, "chest", "dumbbell"),
-    ("Lateral Raise", ExerciseKind.STRENGTH, "shoulders", "dumbbell"),
-    ("Tricep Pushdown", ExerciseKind.STRENGTH, "triceps", "cable"),
-    ("Deadlift", ExerciseKind.STRENGTH, "back", "barbell"),
-    ("Barbell Row", ExerciseKind.STRENGTH, "back", "barbell"),
-    ("Pull-up", ExerciseKind.STRENGTH, "back", "bodyweight"),
-    ("Lat Pulldown", ExerciseKind.STRENGTH, "back", "cable"),
-    ("Bicep Curl", ExerciseKind.STRENGTH, "biceps", "dumbbell"),
-    ("Back Squat", ExerciseKind.STRENGTH, "quads", "barbell"),
-    ("Romanian Deadlift", ExerciseKind.STRENGTH, "hamstrings", "barbell"),
-    ("Leg Press", ExerciseKind.STRENGTH, "quads", "machine"),
-    ("Calf Raise", ExerciseKind.STRENGTH, "calves", "machine"),
-    ("Treadmill Run", ExerciseKind.CARDIO, "cardio", "treadmill"),
-    ("Rowing", ExerciseKind.CARDIO, "cardio", "rower"),
-]
 
 # Per routine: (exercise, sets, reps, start kg, kg added per week, rest s).
 # Big lifts progress faster than isolation work; None = bodyweight.
@@ -113,11 +93,9 @@ def seed() -> None:
     with Session(engine) as session:
         session.add(UserSettings(preferred_unit=WeightUnit.KG))
 
-        exercises = {
-            name: Exercise(name=name, kind=kind, muscle_group=group, equipment=equip)
-            for name, kind, group, equip in EXERCISES
-        }
-        session.add_all(exercises.values())
+        # Every exercise in the library; the routines below use some of them.
+        sync_library(session)
+        exercises = {e.name: e for e in session.exec(select(Exercise)).all()}
 
         routines = {}
         for routine_name, plan in ROUTINES.items():
@@ -159,7 +137,11 @@ def seed() -> None:
             deload = week in DELOAD_WEEKS
             for routine_name, plan in ROUTINES.items():
                 day = first_monday + timedelta(weeks=week - 1, days=DAYS[routine_name])
-                if (week, routine_name) in MISSED_SESSIONS or day > today:
+                # Today's evening session hasn't happened yet if it's still morning.
+                evening = datetime.combine(day, time(20), tzinfo=UTC)
+                if (week, routine_name) in MISSED_SESSIONS or evening > datetime.now(
+                    UTC
+                ):
                     continue
                 start = datetime.combine(day, time(18, rng.randint(0, 40)), tzinfo=UTC)
                 workout = Workout(

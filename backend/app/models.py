@@ -19,7 +19,7 @@ using app/units.py and the user's preferred unit in UserSettings.
 from datetime import UTC, date, datetime
 from enum import StrEnum
 
-from sqlalchemy import Column, DateTime
+from sqlalchemy import JSON, Column, DateTime, UniqueConstraint
 from sqlmodel import Field, Relationship, SQLModel
 
 from app.units import WeightUnit
@@ -38,6 +38,63 @@ def utc_datetime_field(**kwargs) -> datetime:
 class ExerciseKind(StrEnum):
     STRENGTH = "strength"  # sets of reps, usually with a weight
     CARDIO = "cardio"  # distance and/or duration
+
+
+class Muscle(StrEnum):
+    CHEST = "chest"
+    FRONT_DELTS = "front_delts"
+    SIDE_DELTS = "side_delts"
+    REAR_DELTS = "rear_delts"
+    TRICEPS = "triceps"
+    BICEPS = "biceps"
+    FOREARMS = "forearms"
+    LATS = "lats"
+    UPPER_BACK = "upper_back"  # rhomboids and mid traps
+    TRAPS = "traps"  # upper traps
+    LOWER_BACK = "lower_back"
+    ABS = "abs"
+    OBLIQUES = "obliques"
+    GLUTES = "glutes"
+    QUADS = "quads"
+    HAMSTRINGS = "hamstrings"
+    ADDUCTORS = "adductors"
+    CALVES = "calves"
+    HIP_FLEXORS = "hip_flexors"
+
+
+class Equipment(StrEnum):
+    BARBELL = "barbell"
+    DUMBBELL = "dumbbell"
+    KETTLEBELL = "kettlebell"
+    EZ_BAR = "ez_bar"
+    TRAP_BAR = "trap_bar"
+    PLATE = "plate"
+    BENCH = "bench"
+    CABLE = "cable"
+    MACHINE = "machine"
+    PULL_UP_BAR = "pull_up_bar"
+    DIP_BARS = "dip_bars"
+    BAND = "band"
+    BODYWEIGHT = "bodyweight"
+    CARDIO_MACHINE = "cardio_machine"
+
+
+class Difficulty(StrEnum):
+    BEGINNER = "beginner"
+    INTERMEDIATE = "intermediate"
+    ADVANCED = "advanced"
+
+
+def json_list(column_name: str | None = None):
+    # A list stored as JSON in one column. Fine at this size: filtering a
+    # hundred exercises in Python is instant, and it keeps the schema small.
+    # Lists of enums come back from the database as plain strings, so
+    # model_dump() on these needs warnings=False; API schemas turn them back.
+    args = (column_name,) if column_name else ()
+    return Field(
+        default_factory=list,
+        sa_column=Column(*args, JSON, nullable=False, server_default="[]"),
+    )
 
 
 class BodySite(StrEnum):
@@ -71,9 +128,30 @@ class Exercise(SQLModel, table=True):
     id: int | None = Field(default=None, primary_key=True)
     name: str = Field(index=True, unique=True)
     kind: ExerciseKind = ExerciseKind.STRENGTH
-    # Free text for now; can become their own tables if we need filtering.
-    muscle_group: str | None = None
-    equipment: str | None = None
+    # The guide. Exercises from the library (app/data/exercises.json) get these
+    # filled in at startup; ones you add yourself (is_custom) may leave them empty.
+    difficulty: Difficulty | None = None
+    primary_muscles: list[Muscle] = json_list()
+    secondary_muscles: list[Muscle] = json_list()
+    # Named equipment_list in the database: an older text column already
+    # uses "equipment".
+    equipment: list[Equipment] = json_list("equipment_list")
+    how_to: str | None = None
+    form_tips: list[str] = json_list()
+    common_mistakes: list[str] = json_list()
+    injury_risks: list[str] = json_list()
+    is_custom: bool = True
+
+
+class ExerciseVariation(SQLModel, table=True):
+    """Two exercises that are versions of each other, like bench press and
+    close-grip bench press. Stored once; the API shows it from both sides."""
+
+    __table_args__ = (UniqueConstraint("exercise_id", "variation_id"),)
+    id: int | None = Field(default=None, primary_key=True)
+    exercise_id: int = Field(foreign_key="exercise.id", ondelete="CASCADE")
+    variation_id: int = Field(foreign_key="exercise.id", ondelete="CASCADE")
+    note: str  # what changes, e.g. "...moves the work to the triceps"
 
 
 class Routine(SQLModel, table=True):

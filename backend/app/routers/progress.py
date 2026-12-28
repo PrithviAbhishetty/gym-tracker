@@ -27,7 +27,10 @@ def list_trained_exercises(session: SessionDep) -> list[TrainedExercise]:
         .group_by(Exercise.id)
         .order_by(workout_count.desc(), func.count().desc(), Exercise.name)
     )
-    return [TrainedExercise(**e.model_dump(), workout_count=n) for e, n in rows]
+    return [
+        TrainedExercise(**e.model_dump(warnings=False), workout_count=n)
+        for e, n in rows
+    ]
 
 
 @router.get("/exercises/{exercise_id}")
