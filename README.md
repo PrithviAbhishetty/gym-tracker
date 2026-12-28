@@ -23,6 +23,12 @@ list next to whatever you pick.
 <img src="docs/screenshots/laptop-workout.png" alt="Logging a workout on a laptop" width="640">
 <img src="docs/screenshots/laptop-history.png" alt="History list beside a workout on a laptop" width="640">
 
+The Exercises tab is a guide to about 80 common exercises: what they work,
+what you need, how to do them, and links between variations. Filter by muscle,
+equipment or difficulty.
+
+<img src="docs/screenshots/laptop-exercises.png" alt="The exercise guide on a laptop" width="640">
+
 There's a light theme too:
 
 <img src="docs/screenshots/workout-light.png" alt="Logging sets in light mode" width="300">
@@ -75,6 +81,9 @@ backend/
   app/routers/     API endpoints, one file per resource
   app/schemas.py   Shapes of API requests and responses
   app/planning.py  Prefills a workout from last time
+  app/data/exercises.json  The exercise guide. Edit it and restart the server
+                   to update it; your history is kept (matched by name)
+  app/library.py   Loads that file into the database at startup
   app/progress.py  The maths behind the charts: estimated 1RM, PRs, weekly totals
   app/db.py        Database engine and session (reads DATABASE_URL)
   app/models.py    Database tables
